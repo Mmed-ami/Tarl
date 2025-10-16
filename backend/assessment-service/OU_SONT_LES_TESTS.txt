@@ -1,0 +1,53 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║   OÙ TROUVER LES TESTS POUR ASSESSMENTS_TARL ?              ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+
+📂 LOCALISATION PRINCIPALE:
+
+   backend/assessment-service/src/test/
+
+
+📝 FICHIERS DE TEST CRÉÉS:
+
+   ✅ PlacementTestServiceTest.java          (16 tests)
+   ✅ PlacementTestControllerTest.java       (17 tests)
+   ✅ PlacementTestRepositoryTest.java       (11 tests)
+   ✅ PlacementTestSessionRepositoryTest.java (8 tests)
+   ✅ PlacementTestIntegrationTest.java      (6 tests)
+
+   📊 TOTAL: 58 TESTS
+
+
+🚀 COMMENT LES EXÉCUTER:
+
+   Windows:
+   --------
+   cd backend\assessment-service
+   run-tests.bat
+
+
+   Linux/Mac:
+   ----------
+   cd backend/assessment-service
+   ./run-tests.sh
+
+
+   Maven:
+   ------
+   cd backend/assessment-service
+   mvn test
+
+
+📚 DOCUMENTATION:
+
+   ⚡ Démarrage rapide:  GUIDE_TESTS_RAPIDE.md
+   📖 Guide complet:     README_TESTS.md
+   📊 Résumé:            TEST_SUMMARY.md
+   📍 Localisation:      README_TESTS_LOCALISATION.md
+
+
+✨ C'EST TOUT ! VOS TESTS SONT PRÊTS ! ✨
+

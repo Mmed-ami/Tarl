@@ -1,0 +1,381 @@
+@startuml class_diagram_plateforme_tarl
+
+' Configuration
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FEFEFE
+skinparam class {
+    BackgroundColor #E8F4F8
+    BorderColor #2C5F7C
+    ArrowColor #2C5F7C
+}
+
+title Diagramme de Classes - Plateforme TARL
+
+' ===== USERS & AUTHENTICATION =====
+
+package "Gestion des Utilisateurs" #FFFACD {
+    abstract class Utilisateur {
+        -Long id
+        -String nom
+        -String prenom
+        -String email
+        -String motDePasse
+        -Date dateInscription
+        -boolean actif
+        +login()
+        +logout()
+        +modifierProfil()
+    }
+
+    class Etudiant {
+        -String matricule
+        -Date dateNaissance
+        -String niveau
+        -String niveauReel
+        -Classe classe
+        +passerTest()
+        +consulterResultats()
+        +accederContenu()
+    }
+
+    class Enseignant {
+        -String specialite
+        -List<Classe> classes
+        -List<GroupeTARL> groupes
+        +creerClasse()
+        +affecterEleves()
+        +suivreProgression()
+        +genererRapports()
+    }
+
+    class Administrateur {
+        -String role
+        -List<String> permissions
+        +gererUtilisateurs()
+        +gererContenus()
+        +consulterStatistiques()
+    }
+
+    Utilisateur <|-- Etudiant
+    Utilisateur <|-- Enseignant
+    Utilisateur <|-- Administrateur
+}
+
+' ===== STRUCTURE ORGANISATIONNELLE =====
+
+package "Structure Organisationnelle" #E6F3FF {
+    class Ecole {
+        -Long id
+        -String nom
+        -String adresse
+        -String region
+        -List<Classe> classes
+        +ajouterClasse()
+        +obtenirStatistiques()
+    }
+
+    class Classe {
+        -Long id
+        -String nom
+        -String niveauScolaire
+        -Enseignant enseignantPrincipal
+        -List<Etudiant> eleves
+        -Ecole ecole
+        +ajouterEleve()
+        +retirerEleve()
+        +obtenirEffectif()
+    }
+
+    class GroupeTARL {
+        -Long id
+        -String nom
+        -String niveauTARL
+        -List<Etudiant> membres
+        -Enseignant tuteur
+        -Date dateCreation
+        -String statut
+        +ajouterMembre()
+        +retirerMembre()
+        +changerNiveau()
+        +obtenirProgression()
+    }
+
+    Ecole "1" -- "*" Classe : contient
+    Classe "1" -- "*" Etudiant : inscrit
+    Enseignant "1" -- "*" Classe : enseigne
+    Enseignant "1" -- "*" GroupeTARL : supervise
+    GroupeTARL "*" -- "*" Etudiant : appartient
+}
+
+' ===== ASSESSMENTS =====
+
+package "Évaluation et Tests" #FFE6E6 {
+    enum TypeTest {
+        PLACEMENT
+        FORMATIF
+        SOMMATIF
+        DIAGNOSTIC
+    }
+
+    enum NiveauCompetence {
+        CE1
+        CE2
+        CE3
+        CE4
+        CE5
+        CE6
+    }
+
+    class Test {
+        -Long id
+        -String titre
+        -String description
+        -TypeTest type
+        -NiveauCompetence niveauCible
+        -int dureeLimite
+        -List<Question> questions
+        -Date dateCreation
+        +ajouterQuestion()
+        +calculerScore()
+        +determinerNiveau()
+    }
+
+    class Question {
+        -Long id
+        -String enonce
+        -String typeQuestion
+        -NiveauCompetence niveau
+        -Competence competenceEvaluee
+        -List<OptionReponse> options
+        -String reponseCorrecte
+        -int points
+        +valider()
+        +calculerPoints()
+    }
+
+    class OptionReponse {
+        -Long id
+        -String texte
+        -boolean estCorrecte
+    }
+
+    class ResultatTest {
+        -Long id
+        -Etudiant etudiant
+        -Test test
+        -Date datePassage
+        -double score
+        -NiveauCompetence niveauDetermine
+        -Map<Competence, Double> scoresParCompetence
+        -int tempsEcoule
+        -String statut
+        +calculerNiveauFinal()
+        +genererRapport()
+    }
+
+    class Competence {
+        -Long id
+        -String code
+        -String nom
+        -String description
+        -String domaine
+        -NiveauCompetence niveau
+        +evaluer()
+    }
+
+    Test "1" -- "*" Question : contient
+    Question "1" -- "*" OptionReponse : propose
+    Question "*" -- "1" Competence : évalue
+    Test "1" -- "*" ResultatTest : génère
+    Etudiant "1" -- "*" ResultatTest : passe
+}
+
+' ===== CONTENT =====
+
+package "Contenus Pédagogiques" #E6FFE6 {
+    enum TypeContenu {
+        VIDEO
+        EXERCICE
+        ACTIVITE
+        LECTURE
+        QUIZ
+    }
+
+    enum Langue {
+        ARABE
+        FRANCAIS
+        DARIJA
+    }
+
+    class Contenu {
+        -Long id
+        -String titre
+        -String description
+        -TypeContenu type
+        -NiveauCompetence niveau
+        -Langue langue
+        -List<Competence> competencesCiblees
+        -String url
+        -int dureeEstimee
+        -Date dateCreation
+        +consulter()
+        +telecharger()
+    }
+
+    class ContenuAdaptatif {
+        -Long id
+        -Contenu contenu
+        -NiveauCompetence niveauActuel
+        -NiveauCompetence niveauCible
+        -double difficulte
+        +adapter()
+        +recommander()
+    }
+
+    class Progression {
+        -Long id
+        -Etudiant etudiant
+        -Contenu contenu
+        -Date dateDebut
+        -Date dateFin
+        -int pourcentageCompletion
+        -double scoreObtenu
+        -String statut
+        +mettreAJour()
+        +marquerComplete()
+    }
+
+    Contenu "*" -- "*" Competence : développe
+    Contenu "1" -- "1" ContenuAdaptatif : adapte
+    Etudiant "1" -- "*" Progression : suit
+    Contenu "1" -- "*" Progression : tracke
+}
+
+' ===== AI & RECOMMENDATIONS =====
+
+package "Intelligence Artificielle" #F0E6FF {
+    class ServiceIA {
+        -String modeleName
+        -Map<String, Object> parametres
+        +analyserPerformance()
+        +recommanderContenus()
+        +predireReussite()
+    }
+
+    class Recommandation {
+        -Long id
+        -Etudiant etudiant
+        -List<Contenu> contenusRecommandes
+        -Date dateRecommandation
+        -double scoreConfiance
+        -String justification
+        +generer()
+        +appliquer()
+    }
+
+    class FormationGroupe {
+        -Long id
+        -Classe classe
+        -List<GroupeTARL> groupesFormes
+        -Date dateFormation
+        -String algorithme
+        -Map<String, Object> criteres
+        +formerGroupes()
+        +optimiserRepartition()
+        +valider()
+    }
+
+    ServiceIA "1" -- "*" Recommandation : génère
+    ServiceIA "1" -- "*" FormationGroupe : crée
+    Recommandation "*" -- "1" Etudiant : pour
+    FormationGroupe "1" -- "*" GroupeTARL : produit
+}
+
+' ===== ANALYTICS =====
+
+package "Analyse et Rapports" #FFF0E6 {
+    class Statistique {
+        -Long id
+        -String type
+        -Date dateDe
+        -Date dateA
+        -Map<String, Object> donnees
+        +calculer()
+        +exporter()
+    }
+
+    class Rapport {
+        -Long id
+        -String titre
+        -String type
+        -Date dateGeneration
+        -Utilisateur generePar
+        -String format
+        -byte[] contenu
+        +generer()
+        +telecharger()
+        +partager()
+    }
+
+    class TableauDeBord {
+        -Long id
+        -Utilisateur proprietaire
+        -List<Widget> widgets
+        -Date derniereMiseAJour
+        +actualiser()
+        +personnaliser()
+    }
+
+    class Widget {
+        -Long id
+        -String type
+        -String titre
+        -Map<String, Object> configuration
+        -Statistique donnees
+        +afficher()
+        +configurer()
+    }
+
+    TableauDeBord "1" -- "*" Widget : contient
+    Widget "*" -- "1" Statistique : affiche
+    Enseignant "1" -- "*" Rapport : génère
+    Administrateur "1" -- "*" Rapport : génère
+}
+
+' ===== RELATIONS PRINCIPALES =====
+
+Etudiant "1" -- "*" Progression
+GroupeTARL "*" -- "*" Contenu : utilise
+Enseignant "1" -- "*" Test : crée
+Test "*" -- "*" GroupeTARL : assigné à
+Recommandation "*" -- "*" Contenu : suggère
+
+' Notes explicatives
+note right of GroupeTARL
+    Groupes homogènes formés selon
+    la méthodologie TARL basée sur
+    les résultats des tests de 
+    positionnement (CE1-CE6)
+end note
+
+note right of Test
+    Tests adaptatifs pour déterminer
+    le niveau réel de l'élève
+    indépendamment de son niveau
+    scolaire formel
+end note
+
+note right of ServiceIA
+    Utilise l'analyse des performances
+    pour recommander des contenus et
+    former des groupes optimaux
+end note
+
+note right of Competence
+    Compétences évaluées selon
+    les niveaux TARL (CE1-CE6)
+    en lecture et mathématiques
+end note
+
+@enduml
+

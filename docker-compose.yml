@@ -1,0 +1,202 @@
+services:
+  # Base de données PostgreSQL
+  postgres:
+    image: postgres:15
+    container_name: tarl_postgres
+    environment:
+      POSTGRES_DB: tarl_users
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: SecureP@ssw0rd2023
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    networks:
+      - tarl_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Cache Redis
+  redis:
+    image: redis:7-alpine
+    container_name: tarl_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - tarl_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: redis-server --appendonly yes
+
+  # API Gateway
+  gateway-service:
+    build:
+      context: ./backend/gateway-service
+      dockerfile: Dockerfile
+    container_name: tarl_gateway_service
+    ports:
+      - "8080:8080"
+    environment:
+      - JWT_SECRET=404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      - AUTH_SERVICE_URL=http://user-service:8081
+      - ASSESSMENT_SERVICE_URL=http://assessment-service:8082
+      - AI_SERVICE_URL=http://ai-service:8083
+      - CONTENT_SERVICE_URL=http://content-service:8084
+      - ANALYTICS_SERVICE_URL=http://analytics-service:8085
+    networks:
+      - tarl_network
+    depends_on:
+      - postgres
+      - redis
+      - user-service
+
+  # Service utilisateur (auth-service)
+  user-service:
+    build:
+      context: ./backend/auth-service
+      dockerfile: Dockerfile
+    container_name: tarl_user_service
+    ports:
+      - "8081:8081"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=tarl_users
+      - DB_USER=postgres
+      - DB_PASSWORD=SecureP@ssw0rd2023
+      - SERVER_PORT=8081
+      - JWT_SECRET=404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    networks:
+      - tarl_network
+    depends_on:
+      - postgres
+      - redis
+
+  # Service d'évaluation (assessment-service)
+  assessment-service:
+    build:
+      context: ./backend/assessment-service
+      dockerfile: Dockerfile
+    container_name: tarl_assessment_service
+    ports:
+      - "8082:8082"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=tarl_assessments
+      - DB_USER=postgres
+      - DB_PASSWORD=SecureP@ssw0rd2023
+      - SERVER_PORT=8082
+      - JWT_SECRET=404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    networks:
+      - tarl_network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: on-failure
+
+  # Service AI (ai-service)
+  ai-service:
+    build:
+      context: ./backend/ai-service
+      dockerfile: Dockerfile
+    container_name: tarl_ai_service
+    ports:
+      - "8083:8083"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=tarl_ai
+      - DB_USER=postgres
+      - DB_PASSWORD=SecureP@ssw0rd2023
+      - SERVER_PORT=8083
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    networks:
+      - tarl_network
+    depends_on:
+      - postgres
+      - redis
+
+  # Service de contenu (content-service)
+  content-service:
+    build:
+      context: ./backend/content-service
+      dockerfile: Dockerfile
+    container_name: tarl_content_service
+    ports:
+      - "8084:8084"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=tarl_content
+      - DB_USER=postgres
+      - DB_PASSWORD=SecureP@ssw0rd2023
+      - SERVER_PORT=8084
+    networks:
+      - tarl_network
+    depends_on:
+      - postgres
+      - redis
+
+  # Service d'analytics (analytics-service)
+  analytics-service:
+    build:
+      context: ./backend/analytics-service
+      dockerfile: Dockerfile
+    container_name: tarl_analytics_service
+    ports:
+      - "8085:8085"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=tarl_analytics
+      - DB_USER=postgres
+      - DB_PASSWORD=SecureP@ssw0rd2023
+      - SERVER_PORT=8085
+    networks:
+      - tarl_network
+    depends_on:
+      - postgres
+      - redis
+
+  # Frontend React
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: tarl_frontend
+    ports:
+      - "3001:3000"
+    environment:
+      - VITE_API_URL=http://localhost:8080/api
+      - VITE_API_BASE_URL=http://localhost:8080
+    networks:
+      - tarl_network
+    depends_on:
+      - gateway-service
+      - assessment-service
+      - ai-service
+      - content-service
+      - analytics-service
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  tarl_network:
+    driver: bridge

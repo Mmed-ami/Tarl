@@ -1,0 +1,18 @@
+
+>       Colonne      |            Type             | Collationnement | NULL-able |                        Par dÚfaut                        | Stockage | Compression | Cible de statistiques | Description 
+  -------------------+-----------------------------+-----------------+-----------+---------------------------------------------------------+----------+-------------+-----------------------+-------------
+   assessment_id     | integer                     |                 | not null  | nextval('tarl_assessments_assessment_id_seq'::regclass) | plain    |             |                       | 
+   level             | character varying(10)       |                 | not null  |                                                         | extended |             |                       | 
+   subject           | character varying(50)       |                 | not null  |                                                         | extended |             |                       | 
+   title             | character varying(100)      |                 | not null  |                                                         | extended |             |                       | 
+   description       | text                        |                 |           |                                                         | extended |             |                       | 
+   objectives        | jsonb                       |                 | not null  |                                                         | extended |             |                       | 
+   h5p_link          | text                        |                 |           |                                                         | extended |             |                       | 
+   duration_minutes  | integer                     |                 |           | 30                                                      | plain    |             |                       | 
+   max_questions     | integer                     |                 |           | 10                                                      | plain    |             |                       | 
+   passing_threshold | numeric(5,2)                |                 |           | 70.00                                                   | main     |             |                       | 
+   is_active         | boolean                     |                 |           | true                                                    | plain    |             |                       | 
+   created_at        | timestamp without time zone |                 |           | CURRENT_TIMESTAMP                                       | plain    |             |                       | 
+   updated_at        | timestamp without time zone |                 |           | CURRENT_TIMESTAMP                                       | plain    |             |                       | 
+  Index :
+

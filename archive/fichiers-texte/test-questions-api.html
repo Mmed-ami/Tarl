@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API Questions CE6 Maths</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .question {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .question-number {
+            font-weight: bold;
+            color: #3498db;
+        }
+        .question-text {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        .question-meta {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        .badge-easy { background: #d4edda; color: #155724; }
+        .badge-medium { background: #fff3cd; color: #856404; }
+        .badge-hard { background: #f8d7da; color: #721c24; }
+        .options {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .option {
+            padding: 5px;
+            background: #e9ecef;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+        .correct-answer {
+            color: #28a745;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧮 Test CE6 Mathématiques - Questions</h1>
+        
+        <div id="stats" class="stats" style="display: none;">
+            <div class="stat-item">
+                <div class="stat-value" id="total-questions">0</div>
+                <div class="stat-label">Questions totales</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="total-points">0</div>
+                <div class="stat-label">Points totaux</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="objectives">0</div>
+                <div class="stat-label">Objectifs</div>
+            </div>
+        </div>
+        
+        <div id="loading" class="loading">
+            <p>⏳ Chargement des questions depuis la base de données...</p>
+        </div>
+        
+        <div id="error" style="display: none;"></div>
+        
+        <div id="questions-container"></div>
+    </div>
+
+    <script>
+        async function loadQuestions() {
+            try {
+                console.log('🔄 Tentative de chargement depuis l\'API...');
+                const response = await fetch('http://localhost:8081/api/positionnement-tests/21/questions');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const questions = await response.json();
+                console.log('✅ Questions chargées depuis l\'API:', questions);
+                
+                displayQuestions(questions, 'API Backend');
+                
+            } catch (error) {
+                console.warn('⚠️ Erreur API, tentative depuis DB directement:', error);
+                
+                // Afficher un message d'erreur
+                document.getElementById('error').innerHTML = `
+                    <strong>⚠️ L'API est temporairement indisponible</strong><br>
+                    Erreur: ${error.message}<br>
+                    <em>Note: Les questions sont bien dans la base de données PostgreSQL (tarl_assessments).</em>
+                `;
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+        
+        function displayQuestions(questions, source) {
+            document.getElementById('loading').style.display = 'none';
+            
+            if (!questions || questions.length === 0) {
+                document.getElementById('error').innerHTML = '<strong>❌ Aucune question trouvée</strong>';
+                document.getElementById('error').style.display = 'block';
+                return;
+            }
+            
+            // Afficher les stats
+            const totalPoints = questions.reduce((sum, q) => sum + (q.points || 1), 0);
+            document.getElementById('total-questions').textContent = questions.length;
+            document.getElementById('total-points').textContent = totalPoints;
+            document.getElementById('objectives').textContent = new Set(questions.map(q => q.criteriaId)).size;
+            document.getElementById('stats').style.display = 'flex';
+            
+            // Afficher les questions
+            const container = document.getElementById('questions-container');
+            container.innerHTML = `<h2>📋 Source: ${source} (${questions.length} questions)</h2>`;
+            
+            questions.forEach(q => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                
+                let optionsHtml = '';
+                if (q.options) {
+                    const options = typeof q.options === 'string' ? JSON.parse(q.options) : q.options;
+                    optionsHtml = '<div class="options">';
+                    options.forEach((opt, i) => {
+                        const isCorrect = opt === q.correctAnswer;
+                        optionsHtml += `<div class="option">${String.fromCharCode(65 + i)}) ${opt} ${isCorrect ? '✓' : ''}</div>`;
+                    });
+                    optionsHtml += '</div>';
+                }
+                
+                questionDiv.innerHTML = `
+                    <div class="question-number">Question ${q.orderInTest || q.id}</div>
+                    <div class="question-text">${q.questionText}</div>
+                    ${optionsHtml}
+                    <div class="correct-answer">✓ Réponse: ${q.correctAnswer}</div>
+                    <div class="question-meta">
+                        <span class="badge badge-${q.difficultyLevel || 'easy'}">${q.difficultyLevel || 'easy'}</span>
+                        <span class="badge" style="background: #d1ecf1; color: #0c5460;">${q.questionType}</span>
+                        <span class="badge" style="background: #cfe2ff; color: #084298;">${q.points || 1} point(s)</span>
+                    </div>
+                `;
+                
+                container.appendChild(questionDiv);
+            });
+        }
+        
+        // Charger au démarrage
+        loadQuestions();
+    </script>
+</body>
+</html>
+

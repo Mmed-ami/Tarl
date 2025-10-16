@@ -1,0 +1,183 @@
+@startuml Diagramme de Séquence - Test de Positionnement TARL
+
+!define STUDENT #LightBlue
+!define FRONTEND #LightGreen
+!define GATEWAY #Yellow
+!define AUTH #Orange
+!define ASSESSMENT #Pink
+!define AI #Purple
+!define DB #LightGray
+
+actor "Étudiant" as student STUDENT
+participant "Frontend\n(React)" as frontend FRONTEND
+participant "API Gateway" as gateway GATEWAY
+participant "Auth Service" as auth AUTH
+participant "Assessment Service" as assessment ASSESSMENT
+participant "AI Service" as ai AI
+database "Base de données\nPostgreSQL" as db DB
+
+title Processus de Test de Positionnement - Méthodologie TARL
+
+== Phase 1: Authentification ==
+
+student -> frontend: Accès à la plateforme
+activate frontend
+
+frontend -> gateway: POST /api/auth/login\n(credentials)
+activate gateway
+
+gateway -> auth: Vérifier identifiants
+activate auth
+
+auth -> db: SELECT * FROM users\nWHERE email = ?
+activate db
+db --> auth: Données utilisateur
+deactivate db
+
+auth -> auth: Valider mot de passe\n(PlainTextPasswordEncoder)
+
+auth --> gateway: Token JWT + user info
+deactivate auth
+
+gateway --> frontend: Session établie
+deactivate gateway
+
+frontend --> student: Page d'accueil étudiant
+deactivate frontend
+
+== Phase 2: Démarrage du Test ==
+
+student -> frontend: Cliquer "Passer test de positionnement"
+activate frontend
+
+frontend -> gateway: GET /api/assessment/placement-test/start
+activate gateway
+
+gateway -> auth: Valider token JWT
+activate auth
+auth --> gateway: Token valide
+deactivate auth
+
+gateway -> assessment: Démarrer test de placement
+activate assessment
+
+assessment -> db: Vérifier si test déjà passé
+activate db
+db --> assessment: Aucun test trouvé
+deactivate db
+
+assessment -> assessment: Créer session de test
+
+assessment -> db: INSERT INTO test_sessions\n(student_id, type='PLACEMENT', status='IN_PROGRESS')
+activate db
+db --> assessment: Session créée (session_id)
+deactivate db
+
+assessment -> db: SELECT questions\nFROM placement_questions\nORDER BY difficulty
+activate db
+db --> assessment: Liste des questions (20-30 questions)
+deactivate db
+
+assessment --> gateway: Questions du test
+deactivate assessment
+
+gateway --> frontend: Questions formatées
+deactivate gateway
+
+frontend --> student: Affichage première question
+deactivate frontend
+
+== Phase 3: Réponse aux Questions ==
+
+loop Pour chaque question
+
+student -> frontend: Sélectionner réponse
+activate frontend
+
+frontend -> frontend: Valider et sauvegarder localement
+
+frontend --> student: Question suivante
+deactivate frontend
+
+end
+
+== Phase 4: Soumission du Test ==
+
+student -> frontend: Soumettre le test complet
+activate frontend
+
+frontend -> gateway: POST /api/assessment/placement-test/submit\n(session_id, answers[])
+activate gateway
+
+gateway -> auth: Valider token
+activate auth
+auth --> gateway: OK
+deactivate auth
+
+gateway -> assessment: Traiter soumission
+activate assessment
+
+assessment -> db: Sauvegarder réponses
+activate db
+db --> assessment: Réponses enregistrées
+deactivate db
+
+assessment -> assessment: Calculer score brut
+
+assessment -> ai: POST /api/ai/analyze-placement\n(answers, scores)
+activate ai
+
+ai -> ai: Analyser patterns de réponses
+ai -> ai: Identifier points forts/faibles
+ai -> ai: Déterminer niveau adapté
+
+note right of ai
+  Algorithme IA:
+  - Analyse compétences (lecture, maths, écriture)
+  - Compare avec seuils CE1-CE6
+  - Recommande niveau optimal
+end note
+
+ai --> assessment: Niveau recommandé: CE3\n+ Rapport détaillé
+deactivate ai
+
+== Phase 5: Enregistrement des Résultats ==
+
+assessment -> db: UPDATE test_sessions\nSET status='COMPLETED',\nlevel='CE3', score=X
+activate db
+db --> assessment: Mise à jour OK
+deactivate db
+
+assessment -> db: INSERT INTO student_levels\n(student_id, level='CE3', test_id)
+activate db
+db --> assessment: Niveau assigné
+deactivate db
+
+assessment -> db: INSERT INTO test_results\n(detailed_report)
+activate db
+db --> assessment: Rapport sauvegardé
+deactivate db
+
+assessment --> gateway: Résultat final
+deactivate assessment
+
+gateway --> frontend: Données de résultat
+deactivate gateway
+
+== Phase 6: Affichage des Résultats ==
+
+frontend -> frontend: Formater résultats visuels
+
+frontend --> student: Affichage:\n- Niveau assigné: CE3\n- Score détaillé par compétence\n- Recommandations personnalisées
+deactivate frontend
+
+student -> student: Consultation du rapport
+
+note over student, db
+  L'étudiant est maintenant assigné au niveau CE3
+  et peut accéder au contenu pédagogique adapté
+  selon la méthodologie TARL
+end note
+
+@enduml
+

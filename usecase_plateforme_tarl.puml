@@ -1,0 +1,119 @@
+@startuml Diagramme de Cas d'Utilisation - Plateforme TARL
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Étudiant" as student
+actor "Enseignant" as teacher
+actor "Administrateur" as admin
+actor "Système IA" as ai
+
+rectangle "Plateforme TARL" {
+  
+  package "Authentification" {
+    usecase "Se connecter" as UC1
+    usecase "Se déconnecter" as UC2
+    usecase "Réinitialiser mot de passe" as UC3
+  }
+  
+  package "Gestion des Tests" {
+    usecase "Passer test de placement" as UC4
+    usecase "Passer évaluation" as UC5
+    usecase "Consulter résultats" as UC6
+    usecase "Créer test" as UC7
+    usecase "Corriger test" as UC8
+    usecase "Analyser résultats classe" as UC9
+  }
+  
+  package "Parcours d'Apprentissage" {
+    usecase "Accéder contenu adapté" as UC10
+    usecase "Suivre progression" as UC11
+    usecase "Faire exercices" as UC12
+    usecase "Obtenir recommandations IA" as UC13
+  }
+  
+  package "Gestion des Groupes" {
+    usecase "Créer équipe TARL" as UC14
+    usecase "Assigner étudiants" as UC15
+    usecase "Gérer niveaux (CE1-CE6)" as UC16
+    usecase "Suivre performance équipe" as UC17
+  }
+  
+  package "Rapports et Analyses" {
+    usecase "Générer rapport individuel" as UC18
+    usecase "Générer rapport classe" as UC19
+    usecase "Visualiser statistiques" as UC20
+    usecase "Exporter données" as UC21
+  }
+  
+  package "Administration" {
+    usecase "Gérer utilisateurs" as UC22
+    usecase "Configurer système" as UC23
+    usecase "Gérer contenus pédagogiques" as UC24
+  }
+}
+
+' Relations Étudiant
+student --> UC1
+student --> UC2
+student --> UC4
+student --> UC5
+student --> UC6
+student --> UC10
+student --> UC11
+student --> UC12
+
+' Relations Enseignant
+teacher --> UC1
+teacher --> UC2
+teacher --> UC7
+teacher --> UC8
+teacher --> UC9
+teacher --> UC14
+teacher --> UC15
+teacher --> UC16
+teacher --> UC17
+teacher --> UC18
+teacher --> UC19
+teacher --> UC20
+teacher --> UC21
+
+' Relations Administrateur
+admin --> UC1
+admin --> UC2
+admin --> UC22
+admin --> UC23
+admin --> UC24
+
+' Relations Système IA
+ai --> UC13
+ai ..> UC10 : <<analyse>>
+ai ..> UC9 : <<supporte>>
+
+' Extensions et Inclusions
+UC4 ..> UC1 : <<include>>
+UC5 ..> UC1 : <<include>>
+UC10 ..> UC6 : <<include>>
+UC13 ..> UC11 : <<extend>>
+UC15 ..> UC14 : <<include>>
+UC17 ..> UC9 : <<include>>
+UC19 ..> UC18 : <<extend>>
+
+note right of UC4
+  Test initial pour déterminer
+  le niveau de l'étudiant (CE1-CE6)
+end note
+
+note right of UC14
+  Regroupement par niveau
+  selon méthodologie TARL
+end note
+
+note bottom of ai
+  IA génère des recommandations
+  personnalisées basées sur
+  les performances
+end note
+
+@enduml
+

@@ -1,0 +1,41 @@
+═══════════════════════════════════════════════════════════════════
+  🎤 GÉNÉRATION DE PRÉSENTATION POWERPOINT - PFE TARL
+═══════════════════════════════════════════════════════════════════
+
+✅ PRÉSENTATION DÉJÀ GÉNÉRÉE !
+
+Fichier : Presentation_PFE_TARL_20251014_194119.pptx
+Slides : 53 diapositives professionnelles
+
+═══════════════════════════════════════════════════════════════════
+  COMMENT UTILISER ?
+═══════════════════════════════════════════════════════════════════
+
+🚀 MÉTHODE RAPIDE (Windows)
+
+   Double-cliquez sur : generer_presentation.bat
+   
+   Le script fait tout automatiquement !
+
+───────────────────────────────────────────────────────────────────
+
+💻 MÉTHODE MANUELLE
+
+   1. Ouvrir un terminal dans ce dossier
+   2. Taper : python generer_presentation.py
+   3. Attendre quelques secondes
+   4. Votre présentation est prête !
+
+───────────────────────────────────────────────────────────────────
+
+📖 BESOIN D'AIDE ?
+
+   Lire : README_PRESENTATION.md
+   Guide : GUIDE_RAPIDE_PRESENTATION.txt
+
+═══════════════════════════════════════════════════════════════════
+
+🎉 Bonne chance pour votre soutenance !
+
+═══════════════════════════════════════════════════════════════════
+

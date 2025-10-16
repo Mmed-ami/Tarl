@@ -1,0 +1,212 @@
+@startuml Diagramme de Séquence - Recommandation de Contenus Pédagogiques
+
+!define STUDENT #LightBlue
+!define FRONTEND #LightGreen
+!define GATEWAY #Yellow
+!define AUTH #Orange
+!define CONTENT #Cyan
+!define ASSESSMENT #Pink
+!define AI #Purple
+!define DB #LightGray
+
+actor "Étudiant" as student STUDENT
+participant "Frontend\n(React)" as frontend FRONTEND
+participant "API Gateway" as gateway GATEWAY
+participant "Auth Service" as auth AUTH
+participant "Content Service" as content CONTENT
+participant "Assessment Service" as assessment ASSESSMENT
+participant "AI Service" as ai AI
+database "Base de données\nPostgreSQL" as db DB
+
+title Processus de Recommandation de Contenus Pédagogiques - IA TARL
+
+== Phase 1: Accès aux Recommandations ==
+
+student -> frontend: Accès à la page\n"Mes Recommandations"
+activate frontend
+
+frontend -> gateway: GET /api/content/recommendations
+activate gateway
+
+gateway -> auth: Valider token JWT
+activate auth
+auth --> gateway: Token valide + user_id
+deactivate auth
+
+gateway -> content: Obtenir recommandations\n(student_id)
+activate content
+
+== Phase 2: Collecte du Profil Étudiant ==
+
+content -> assessment: GET /api/assessment/student-profile\n(student_id)
+activate assessment
+
+assessment -> db: SELECT current_level, strengths,\nweaknesses FROM student_profiles\nWHERE student_id = ?
+activate db
+db --> assessment: Niveau actuel: CE3\nForces: Lecture\nFaiblesses: Calcul mental
+deactivate db
+
+assessment -> db: SELECT * FROM test_results\nWHERE student_id = ?\nORDER BY date DESC LIMIT 5
+activate db
+db --> assessment: Historique des 5 derniers tests
+deactivate db
+
+assessment -> db: SELECT * FROM learning_activities\nWHERE student_id = ?\nAND completion_date > NOW() - INTERVAL '30 days'
+activate db
+db --> assessment: Activités récentes (30 jours)
+deactivate db
+
+assessment --> content: Profil complet de l'étudiant
+deactivate assessment
+
+== Phase 3: Analyse par IA ==
+
+content -> ai: POST /api/ai/generate-recommendations\n(student_profile, learning_history)
+activate ai
+
+ai -> ai: Analyser progression récente
+
+note right of ai
+  Algorithme IA de Recommandation:
+  1. Analyser niveau actuel (CE3)
+  2. Identifier lacunes spécifiques
+  3. Évaluer rythme d'apprentissage
+  4. Considérer préférences (types d'exercices)
+  5. Appliquer logique TARL (enseigner au bon niveau)
+end note
+
+ai -> ai: Identifier besoins prioritaires
+
+ai -> ai: Générer liste de contenus recommandés
+
+ai -> db: SELECT content_metadata\nFROM educational_content\nWHERE level IN ('CE2', 'CE3', 'CE4')\nAND skills IN (target_skills)
+activate db
+db --> ai: Contenus disponibles correspondants
+deactivate db
+
+ai -> ai: Scorer et classer contenus\npar pertinence
+
+ai -> ai: Créer parcours personnalisé
+
+ai --> content: Recommandations générées:\n- 5 exercices prioritaires\n- 3 leçons de renforcement\n- 2 défis de progression
+deactivate ai
+
+== Phase 4: Enrichissement des Recommandations ==
+
+content -> db: Enrichir avec détails contenus
+activate db
+
+loop Pour chaque contenu recommandé
+
+content -> db: SELECT * FROM content_items\nWHERE content_id = ?
+db --> content: Détails complets\n(titre, description, durée, médias)
+
+content -> db: SELECT AVG(rating), COUNT(*)\nFROM content_ratings\nWHERE content_id = ?
+db --> content: Note moyenne et nb d'évaluations
+
+end
+
+deactivate db
+
+content -> content: Formater recommandations\navec métadonnées
+
+== Phase 5: Sauvegarde des Recommandations ==
+
+content -> db: INSERT INTO recommendations\n(student_id, content_list, generated_at,\nreason, priority)
+activate db
+db --> content: Recommandations sauvegardées
+deactivate db
+
+content --> gateway: Liste de recommandations enrichies
+deactivate content
+
+gateway --> frontend: Recommandations formatées
+deactivate gateway
+
+== Phase 6: Affichage et Interaction ==
+
+frontend -> frontend: Organiser par catégories:\n- Urgent (lacunes)\n- Renforcement\n- Progression\n- Optionnel
+
+frontend --> student: Affichage personnalisé:\n• "Pour toi aujourd'hui"\n• Raison de chaque recommandation\n• Temps estimé\n• Niveau de difficulté
+deactivate frontend
+
+student -> student: Consulter recommandations
+
+== Phase 7: Action sur une Recommandation ==
+
+student -> frontend: Cliquer sur un contenu recommandé
+activate frontend
+
+frontend -> gateway: POST /api/content/track-interaction\n(content_id, action='START')
+activate gateway
+
+gateway -> content: Enregistrer interaction
+activate content
+
+content -> db: INSERT INTO content_interactions\n(student_id, content_id, action, timestamp)
+activate db
+db --> content: Interaction enregistrée
+deactivate db
+
+content -> db: UPDATE recommendations\nSET status='IN_PROGRESS'\nWHERE student_id = ? AND content_id = ?
+activate db
+db --> content: Statut mis à jour
+deactivate db
+
+content --> gateway: Contenu chargé
+deactivate content
+
+gateway --> frontend: Données du contenu
+deactivate gateway
+
+frontend --> student: Affichage de l'exercice/leçon
+deactivate frontend
+
+== Phase 8: Feedback et Ajustement ==
+
+student -> frontend: Compléter l'activité
+activate frontend
+
+frontend -> gateway: POST /api/content/complete\n(content_id, score, time_spent)
+activate gateway
+
+gateway -> content: Enregistrer complétion
+activate content
+
+content -> db: UPDATE content_interactions\nSET status='COMPLETED',\nscore=X, time_spent=Y
+activate db
+db --> content: Complétion enregistrée
+deactivate db
+
+content -> ai: POST /api/ai/update-profile\n(student_id, activity_result)
+activate ai
+
+ai -> ai: Mettre à jour modèle\nde l'étudiant
+
+ai -> db: UPDATE student_profiles\nSET updated_scores, new_strengths
+activate db
+db --> ai: Profil mis à jour
+deactivate db
+
+ai -> ai: Recalculer recommandations\nsi nécessaire
+
+ai --> content: Profil actualisé
+deactivate ai
+
+content --> gateway: Complétion confirmée
+deactivate content
+
+gateway --> frontend: Résultat + nouvelles recommandations
+deactivate gateway
+
+frontend --> student: Félicitations!\n+ Prochaines recommandations
+deactivate frontend
+
+note over student, db
+  Le système d'IA adapte continuellement les recommandations
+  en fonction des performances et du rythme de l'étudiant,
+  appliquant la méthodologie TARL: enseigner au bon niveau
+end note
+
+@enduml
+

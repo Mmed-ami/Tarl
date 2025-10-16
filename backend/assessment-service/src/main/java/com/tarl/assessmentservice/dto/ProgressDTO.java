@@ -1,0 +1,19 @@
+package com.tarl.assessmentservice.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class ProgressDTO {
+    private LocalDateTime date;
+    private Double score;
+    private String level;
+}
+
