@@ -105,8 +105,8 @@ La **Plateforme TARL** est une solution complète d'évaluation et d'apprentissa
 ### 1️⃣ Cloner le projet
 
 ```bash
-git clone https://github.com/Elbou-MoAmine/Tarl_Stidrak.git
-cd Tarl_Stidrak
+git clone https://github.com/Mmed-ami/Tarl.git
+cd Tarl
 ```
 
 ### 2️⃣ Lancer avec Docker (Recommandé)
