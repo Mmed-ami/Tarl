@@ -1,5 +1,6 @@
 # Build stage
-FROM maven:3.8.5-openjdk-17 AS build
+ARG BASE_REGISTRY=public.ecr.aws/docker/library
+FROM ${BASE_REGISTRY}/maven:3.8.5-eclipse-temurin-17 AS build
 
 # Définir le répertoire de travail
 WORKDIR /app
@@ -14,7 +15,8 @@ COPY src ./src
 RUN mvn clean package -DskipTests -B
 
 # Production stage
-FROM openjdk:17-jdk-slim
+ARG BASE_REGISTRY=public.ecr.aws/docker/library
+FROM ${BASE_REGISTRY}/eclipse-temurin:17-jre
 
 # Définir le répertoire de travail
 WORKDIR /app

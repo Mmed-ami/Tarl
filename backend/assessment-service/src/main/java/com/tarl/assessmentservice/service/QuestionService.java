@@ -1,7 +1,7 @@
 package com.tarl.assessmentservice.service;
 
 import com.tarl.assessmentservice.dto.*;
-import com.tarl.assessmentservice.repository.PlacementTestQuestionRepository;
+import com.tarl.assessmentservice.repository.QuestionRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -13,7 +13,7 @@ import java.util.List;
 @Slf4j
 public class QuestionService {
 
-    private final PlacementTestQuestionRepository questionRepository;
+    private final QuestionRepository questionRepository;
 
     public List<QuestionDTO> getQuestionsByTest(Long testId) {
         return List.of();

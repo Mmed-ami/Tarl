@@ -83,10 +83,14 @@ public class TeamService {
         
         // Récupérer le niveau de l'élève via une requête SQL
         String sql = "SELECT s.class_level FROM students s WHERE s.user_id = ?";
-        String level = jdbcTemplate.queryForObject(sql, String.class, studentId);
-        
-        if (level == null) {
-            throw new RuntimeException("Niveau de l'élève non trouvé");
+        String level;
+        try {
+            level = jdbcTemplate.queryForObject(sql, String.class, studentId);
+            if (level == null) {
+                throw new RuntimeException("Niveau de l'élève non trouvé");
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Niveau de l'élève non trouvé pour l'ID: " + studentId, e);
         }
         
         // Récupérer l'équipe du niveau
@@ -109,29 +113,99 @@ public class TeamService {
     }
     
     /**
-     * Mettre à jour une équipe
+     * Mettre à jour une équipe avec validation métier
      */
     @Transactional
     public TeamResponseDTO updateTeam(String level, Long mathTeacherId, Long frenchTeacherId, Long arabicTeacherId) {
         log.info("Mise à jour de l'équipe pour le niveau: {}", level);
         
+        // Valider le niveau
+        validateLevel(level);
+        
+        // Récupérer l'équipe existante
         LevelTeam team = levelTeamRepository.findByLevel(level)
             .orElseThrow(() -> new RuntimeException("Équipe non trouvée pour le niveau: " + level));
         
+        // Valider et mettre à jour chaque enseignant
         if (mathTeacherId != null) {
+            validateTeacher(mathTeacherId, "Mathématiques", level);
             team.setMathTeacherId(mathTeacherId);
         }
         if (frenchTeacherId != null) {
+            validateTeacher(frenchTeacherId, "Français", level);
             team.setFrenchTeacherId(frenchTeacherId);
         }
         if (arabicTeacherId != null) {
+            validateTeacher(arabicTeacherId, "Arabe", level);
             team.setArabicTeacherId(arabicTeacherId);
+        }
+        
+        // S'assurer qu'au moins un enseignant est assigné
+        if (team.getMathTeacherId() == null && 
+            team.getFrenchTeacherId() == null && 
+            team.getArabicTeacherId() == null) {
+            throw new RuntimeException("Une équipe doit avoir au moins un enseignant");
         }
         
         LevelTeam updated = levelTeamRepository.save(team);
         log.info("Équipe mise à jour avec succès pour le niveau: {}", level);
         
         return buildTeamResponse(updated);
+    }
+    
+    /**
+     * Valider qu'un niveau est correct
+     */
+    private void validateLevel(String level) {
+        String[] validLevels = {"CE1", "CE2", "CE3", "CE4", "CE5", "CE6"};
+        boolean isValid = false;
+        for (String validLevel : validLevels) {
+            if (validLevel.equals(level)) {
+                isValid = true;
+                break;
+            }
+        }
+        if (!isValid) {
+            throw new RuntimeException("Niveau invalide: " + level + ". Doit être CE1, CE2, CE3, CE4, CE5 ou CE6");
+        }
+    }
+    
+    /**
+     * Valider qu'un enseignant existe et enseigne la bonne matière
+     */
+    private void validateTeacher(Long teacherId, String expectedSubject, String level) {
+        log.debug("Validation de l'enseignant {} pour la matière {}", teacherId, expectedSubject);
+        
+        // Vérifier que l'enseignant existe
+        Teacher teacher = teacherRepository.findById(teacherId)
+            .orElseThrow(() -> new RuntimeException("Enseignant non trouvé avec l'ID: " + teacherId));
+        
+        // Vérifier que l'enseignant est actif
+        User user = userRepository.findById(teacher.getUserId())
+            .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé pour l'enseignant: " + teacherId));
+        
+        if (user.getIsActive() == null || !user.getIsActive()) {
+            throw new RuntimeException("L'enseignant " + teacher.getFirstName() + " " + teacher.getLastName() + " n'est pas actif");
+        }
+        
+        // Vérifier que la matière correspond
+        if (!expectedSubject.equals(teacher.getSubject())) {
+            throw new RuntimeException(
+                "L'enseignant " + teacher.getFirstName() + " " + teacher.getLastName() + 
+                " enseigne " + teacher.getSubject() + ", pas " + expectedSubject
+            );
+        }
+        
+        // Vérifier que l'enseignant n'est pas déjà dans une autre équipe du même niveau
+        Optional<LevelTeam> existingTeam = levelTeamRepository.findByTeacherId(teacherId);
+        if (existingTeam.isPresent() && !existingTeam.get().getLevel().equals(level)) {
+            throw new RuntimeException(
+                "L'enseignant " + teacher.getFirstName() + " " + teacher.getLastName() + 
+                " est déjà affecté à l'équipe " + existingTeam.get().getLevel()
+            );
+        }
+        
+        log.debug("Validation réussie pour l'enseignant {}", teacherId);
     }
     
     /**

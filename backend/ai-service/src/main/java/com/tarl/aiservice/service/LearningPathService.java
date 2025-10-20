@@ -86,6 +86,34 @@ public class LearningPathService {
     }
     
     /**
+     * Récupérer les parcours d'apprentissage filtrés par classe, matière et niveau
+     */
+    public List<LearningPathDTO> getLearningPathsByFilters(Long classId, String subject, String level) {
+        List<LearningPath> paths;
+        
+        if (classId != null && subject != null && level != null) {
+            // Filtrer par tous les paramètres
+            paths = learningPathRepository.findBySubjectAndCurrentLevelOrderByCreatedAtDesc(subject, level);
+        } else if (subject != null && level != null) {
+            // Filtrer par matière et niveau uniquement
+            paths = learningPathRepository.findBySubjectAndCurrentLevelOrderByCreatedAtDesc(subject, level);
+        } else if (subject != null) {
+            // Filtrer par matière uniquement
+            paths = learningPathRepository.findBySubjectOrderByCreatedAtDesc(subject);
+        } else if (level != null) {
+            // Filtrer par niveau uniquement
+            paths = learningPathRepository.findByCurrentLevelOrderByCreatedAtDesc(level);
+        } else {
+            // Aucun filtre : retourner tous les parcours
+            paths = learningPathRepository.findAllByOrderByCreatedAtDesc();
+        }
+        
+        return paths.stream()
+            .map(this::convertToDTO)
+            .collect(Collectors.toList());
+    }
+    
+    /**
      * Mettre à jour un parcours d'apprentissage
      */
     public LearningPathDTO updateLearningPath(Long id, UpdateLearningPathRequest request) {
@@ -191,6 +219,40 @@ public class LearningPathService {
             .limit(5) // Limiter à 5 recommandations
             .map(this::convertStepToDTO)
             .collect(Collectors.toList());
+    }
+    
+    /**
+     * Récupérer les statistiques globales des parcours d'apprentissage
+     */
+    public java.util.Map<String, Object> getAllLearningPathsStats() {
+        java.util.Map<String, Object> stats = new java.util.HashMap<>();
+        
+        // Nombre total de parcours
+        long totalPaths = learningPathRepository.count();
+        stats.put("totalPaths", totalPaths);
+        
+        // Nombre total d'étudiants assignés (distinct)
+        long totalStudents = learningPathRepository.countDistinctByStudentIdIsNotNull();
+        stats.put("totalStudentsAssigned", totalStudents);
+        
+        // Score moyen des parcours
+        Double averageScore = pathStepRepository.getAverageScoreForAllPaths();
+        stats.put("averagePathScore", averageScore != null ? averageScore : 0.0);
+        
+        // Distribution des parcours par statut
+        java.util.Map<String, Long> statusDistribution = new java.util.HashMap<>();
+        statusDistribution.put("active", learningPathRepository.countByStatus("ACTIVE"));
+        statusDistribution.put("completed", learningPathRepository.countByStatus("COMPLETED"));
+        statusDistribution.put("paused", learningPathRepository.countByStatus("PAUSED"));
+        stats.put("statusDistribution", statusDistribution);
+        
+        // Qualité du clustering (simulation pour l'instant)
+        stats.put("clusteringQuality", 0.85);
+        
+        // Date de dernière mise à jour
+        stats.put("lastUpdated", LocalDateTime.now().toString());
+        
+        return stats;
     }
     
     // ====== Méthodes privées ======

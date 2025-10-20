@@ -1,6 +1,7 @@
 package com.tarl.assessmentservice.service;
 
 import com.tarl.assessmentservice.dto.*;
+import com.tarl.assessmentservice.entity.TestResultSummary;
 import com.tarl.assessmentservice.repository.TestResultSummaryRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -16,8 +18,40 @@ public class ResultsService {
 
     private final TestResultSummaryRepository resultSummaryRepository;
 
+    /**
+     * Récupère tous les résultats de tests d'un étudiant
+     */
     public List<TestResultDTO> getStudentResults(Long studentId) {
-        return List.of();
+        log.info("📊 Récupération des résultats pour l'étudiant {}", studentId);
+        
+        List<TestResultSummary> summaries = resultSummaryRepository.findByStudentId(studentId);
+        
+        log.info("✅ {} résultat(s) trouvé(s) pour l'étudiant {}", summaries.size(), studentId);
+        
+        return summaries.stream()
+                .map(this::mapToTestResultDTO)
+                .collect(Collectors.toList());
+    }
+    
+    /**
+     * Convertit une entité TestResultSummary en DTO
+     */
+    private TestResultDTO mapToTestResultDTO(TestResultSummary summary) {
+        return TestResultDTO.builder()
+                .id(summary.getId())
+                .testId(summary.getTestId())
+                .studentId(summary.getStudentId())
+                .studentName(null) // Sera récupéré par le frontend si nécessaire
+                .subject(summary.getSubject())
+                .level(summary.getLevel())
+                .scoreGlobal(summary.getScoreGlobal())
+                .totalQuestions(summary.getTotalQuestions())
+                .correctAnswers(summary.getCorrectAnswers())
+                .totalErrors(summary.getTotalErrors())
+                .totalTimeSeconds(summary.getTotalTimeSeconds())
+                .recommendedLevel(summary.getRecommendedLevel())
+                .completedAt(summary.getCompletedAt())
+                .build();
     }
 
     public ClassStatsDTO getClassStats(Long classId) {

@@ -11,8 +11,12 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class UpdateQuestionDTO {
     private String questionText;
+    private String questionTextAr;
     private String correctAnswer;
-    private String difficulty;
-    private String objectiveCode;
+    private String difficultyLevel;
+    private String questionType;
+    private String explanation;
+    private String explanationAr;
+    private Boolean isActive;
 }
 

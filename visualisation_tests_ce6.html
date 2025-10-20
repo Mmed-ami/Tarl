@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualisation Tests CE6 - Plateforme TARL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: ltr;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .test-container {
+            margin-bottom: 30px;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f0f0f0;
+        }
+
+        .test-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .test-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+        }
+
+        .test-icon.math {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .test-icon.french {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .test-icon.arabic {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+        }
+
+        .test-title h2 {
+            color: #333;
+            font-size: 1.8em;
+        }
+
+        .test-meta {
+            display: flex;
+            gap: 20px;
+            color: #666;
+        }
+
+        .badge {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .objective-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .objective-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .objective-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .objective-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .questions-list {
+            list-style: none;
+        }
+
+        .question-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid transparent;
+        }
+
+        .question-item.facile {
+            border-left-color: #10b981;
+        }
+
+        .question-item.moyenne {
+            border-left-color: #f59e0b;
+        }
+
+        .question-item.difficile {
+            border-left-color: #ef4444;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .difficulty-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .difficulty-badge.facile {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .difficulty-badge.moyenne {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .difficulty-badge.difficile {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .question-text {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .question-text-ar {
+            color: #666;
+            font-style: italic;
+            direction: rtl;
+            margin-bottom: 8px;
+        }
+
+        .question-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 100px 20px;
+            color: white;
+            font-size: 1.5em;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .toggle-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .collapsed .questions-list {
+            display: none;
+        }
+
+        .filter-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .filter-btn:hover {
+            border-color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .objectives-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Tests de Positionnement CE6</h1>
+            <p>Visualisation des 3 tests (Mathématiques, Français, Arabe) - Cible Expérimentale</p>
+        </div>
+
+        <!-- Formulaire de connexion -->
+        <div id="loginForm" class="test-card" style="max-width: 500px; margin: 0 auto 30px;">
+            <h2 style="margin-bottom: 20px; color: #667eea;">🔐 Connexion Requise</h2>
+            <p style="color: #666; margin-bottom: 20px;">Connectez-vous pour visualiser les tests CE6</p>
+            
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: #333; font-weight: 600;">Email:</label>
+                <input type="text" id="emailInput" value="rachid.mamoun-teacher@tarl.ma" 
+                    style="width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1em;">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; color: #333; font-weight: 600;">Mot de passe:</label>
+                <input type="password" id="passwordInput" value="mamoun2025!" 
+                    style="width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1em;">
+            </div>
+            
+            <button onclick="login()" class="toggle-btn" style="width: 100%; padding: 15px; font-size: 1.1em;">
+                🔓 Se Connecter
+            </button>
+            
+            <div style="margin-top: 15px; padding: 15px; background: #f0f9ff; border-radius: 8px; font-size: 0.9em;">
+                <strong>Comptes de test :</strong><br>
+                👨‍🏫 Enseignant : rachid.mamoun-teacher@tarl.ma / mamoun2025!<br>
+                👨‍💼 Directeur : directeur@tarl.ma / elbouhali2025!<br>
+                🎓 Étudiant : D197009710@tarl.ma / D197009710
+            </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid" style="display: none;">
+            <div class="stat-card">
+                <h3>3</h3>
+                <p>Tests CE6</p>
+            </div>
+            <div class="stat-card">
+                <h3>30</h3>
+                <p>Objectifs</p>
+            </div>
+            <div class="stat-card">
+                <h3>90</h3>
+                <p>Questions</p>
+            </div>
+            <div class="stat-card">
+                <h3>132</h3>
+                <p>Étudiants</p>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <strong>Filtrer par matière :</strong>
+            <button class="filter-btn active" onclick="filterSubject('all')">Toutes</button>
+            <button class="filter-btn" onclick="filterSubject('Mathématiques')">Mathématiques</button>
+            <button class="filter-btn" onclick="filterSubject('Français')">Français</button>
+            <button class="filter-btn" onclick="filterSubject('Arabe')">Arabe</button>
+        </div>
+
+        <div id="loading" class="loading">
+            Chargement des tests CE6...
+        </div>
+
+        <div id="testsContainer" style="display: none;">
+            <!-- Les tests seront affichés ici -->
+        </div>
+
+        <div id="error" style="display: none;"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080/api';
+        let currentFilter = 'all';
+        let authToken = null;
+
+        // Fonction pour filtrer par matière
+        function filterSubject(subject) {
+            currentFilter = subject;
+            
+            // Mettre à jour les boutons actifs
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filtrer les tests
+            document.querySelectorAll('.test-card').forEach(card => {
+                if (subject === 'all' || card.dataset.subject === subject) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Fonction pour basculer l'affichage des questions
+        function toggleQuestions(objectiveId) {
+            const card = document.getElementById(`objective-${objectiveId}`);
+            card.classList.toggle('collapsed');
+        }
+
+        // Fonction de connexion
+        async function login() {
+            const email = document.getElementById('emailInput').value;
+            const password = document.getElementById('passwordInput').value;
+
+            try {
+                console.log('🔐 Tentative de connexion...');
+                
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Identifiants incorrects');
+                }
+
+                const data = await response.json();
+                authToken = data.token;
+
+                console.log('✅ Connexion réussie !');
+                
+                // Masquer le formulaire de connexion
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('statsGrid').style.display = 'grid';
+                document.getElementById('loading').style.display = 'block';
+
+                // Charger les tests
+                loadCE6Tests();
+
+            } catch (error) {
+                alert('❌ Erreur de connexion: ' + error.message);
+                console.error('Erreur de connexion:', error);
+            }
+        }
+
+        // Charger les tests CE6
+        async function loadCE6Tests() {
+            try {
+                console.log('🔍 Chargement des tests CE6...');
+
+                // Récupérer tous les tests avec le token
+                const headers = authToken ? {
+                    'Authorization': `Bearer ${authToken}`
+                } : {};
+
+                const response = await fetch(`${API_BASE}/placement-tests`, { headers });
+                if (!response.ok) {
+                    throw new Error(`Erreur API: ${response.status}`);
+                }
+
+                const allTests = await response.json();
+                console.log('✅ Tests récupérés:', allTests.length);
+
+                // Filtrer les tests CE6
+                const ce6Tests = allTests.filter(test => test.level === 'CE6');
+                console.log('🎯 Tests CE6:', ce6Tests.length);
+
+                if (ce6Tests.length === 0) {
+                    showError('Aucun test CE6 trouvé dans la base de données.');
+                    return;
+                }
+
+                // Charger les détails de chaque test
+                const testsWithDetails = await Promise.all(
+                    ce6Tests.map(test => loadTestDetails(test))
+                );
+
+                displayTests(testsWithDetails);
+                
+            } catch (error) {
+                console.error('❌ Erreur:', error);
+                showError(`Erreur lors du chargement des tests: ${error.message}`);
+            }
+        }
+
+        // Charger les détails d'un test (objectifs et questions)
+        async function loadTestDetails(test) {
+            try {
+                const headers = authToken ? {
+                    'Authorization': `Bearer ${authToken}`
+                } : {};
+
+                const [objectives, questions] = await Promise.all([
+                    fetch(`${API_BASE}/placement-tests/${test.id}/objectives`, { headers }).then(r => r.json()),
+                    fetch(`${API_BASE}/placement-tests/${test.id}/questions`, { headers }).then(r => r.json())
+                ]);
+
+                return {
+                    ...test,
+                    objectives: objectives || [],
+                    questions: questions || []
+                };
+            } catch (error) {
+                console.error(`Erreur pour test ${test.id}:`, error);
+                return {
+                    ...test,
+                    objectives: [],
+                    questions: []
+                };
+            }
+        }
+
+        // Afficher les tests
+        function displayTests(tests) {
+            const container = document.getElementById('testsContainer');
+            const loading = document.getElementById('loading');
+
+            loading.style.display = 'none';
+            container.style.display = 'block';
+
+            container.innerHTML = tests.map((test, index) => {
+                const icon = test.subject === 'Mathématiques' ? '🔢' : 
+                            test.subject === 'Français' ? '📚' : '📖';
+                const iconClass = test.subject === 'Mathématiques' ? 'math' : 
+                                 test.subject === 'Français' ? 'french' : 'arabic';
+
+                // Grouper les questions par objectif
+                const questionsByObjective = {};
+                test.questions.forEach(q => {
+                    if (!questionsByObjective[q.objectiveId]) {
+                        questionsByObjective[q.objectiveId] = [];
+                    }
+                    questionsByObjective[q.objectiveId].push(q);
+                });
+
+                // Compter les questions par difficulté
+                const faciles = test.questions.filter(q => q.difficultyLevel === 'FACILE').length;
+                const moyennes = test.questions.filter(q => q.difficultyLevel === 'MOYENNE').length;
+                const difficiles = test.questions.filter(q => q.difficultyLevel === 'DIFFICILE').length;
+
+                return `
+                    <div class="test-card" data-subject="${test.subject}">
+                        <div class="test-header">
+                            <div class="test-title">
+                                <div class="test-icon ${iconClass}">${icon}</div>
+                                <div>
+                                    <h2>${test.testName}</h2>
+                                    <p style="color: #666; margin-top: 5px;">
+                                        ID: ${test.id} | Durée: ${test.durationMinutes || 40} minutes
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="test-meta">
+                                <span class="badge">📋 ${test.objectives.length} Objectifs</span>
+                                <span class="badge">❓ ${test.questions.length} Questions</span>
+                            </div>
+                        </div>
+
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                            <strong>Distribution des questions :</strong>
+                            <div style="display: flex; gap: 20px; margin-top: 10px;">
+                                <span style="color: #10b981;">✅ Faciles: ${faciles}</span>
+                                <span style="color: #f59e0b;">⚠️ Moyennes: ${moyennes}</span>
+                                <span style="color: #ef4444;">🔥 Difficiles: ${difficiles}</span>
+                            </div>
+                        </div>
+
+                        <div class="objectives-grid">
+                            ${test.objectives.map((obj, idx) => {
+                                const objQuestions = questionsByObjective[obj.id] || [];
+                                
+                                return `
+                                    <div class="objective-card" id="objective-${obj.id}">
+                                        <div class="objective-header">
+                                            <div style="flex: 1;">
+                                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+                                                    <span class="objective-number">${obj.objectiveNumber}</span>
+                                                    <strong class="objective-title">${obj.title}</strong>
+                                                </div>
+                                                ${obj.titleAr ? `<div class="question-text-ar" style="font-size: 0.95em;">${obj.titleAr}</div>` : ''}
+                                                <div style="color: #666; font-size: 0.9em; margin-top: 5px;">
+                                                    ${obj.description || ''}
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <button class="toggle-btn" onclick="toggleQuestions('${obj.id}')">
+                                            👁️ Voir les ${objQuestions.length} questions
+                                        </button>
+
+                                        <ul class="questions-list">
+                                            ${objQuestions.sort((a, b) => a.difficultyOrder - b.difficultyOrder).map((q, qIdx) => `
+                                                <li class="question-item ${q.difficultyLevel.toLowerCase()}">
+                                                    <div class="question-header">
+                                                        <span style="font-weight: 600;">Question ${qIdx + 1}</span>
+                                                        <span class="difficulty-badge ${q.difficultyLevel.toLowerCase()}">
+                                                            ${q.difficultyLevel}
+                                                        </span>
+                                                    </div>
+                                                    <div class="question-text">${q.questionText}</div>
+                                                    ${q.questionTextAr ? `<div class="question-text-ar">${q.questionTextAr}</div>` : ''}
+                                                    ${q.options && q.options.length > 0 ? `
+                                                        <div style="margin: 10px 0; padding: 10px; background: #f0f0f0; border-radius: 6px;">
+                                                            <strong>Options:</strong> ${q.options.join(', ')}
+                                                        </div>
+                                                    ` : ''}
+                                                    <div style="background: #d1fae5; color: #065f46; padding: 8px; border-radius: 6px; margin-top: 8px;">
+                                                        <strong>✓ Réponse:</strong> ${q.correctAnswer}
+                                                    </div>
+                                                    ${q.explanation ? `
+                                                        <div style="margin-top: 8px; color: #666; font-size: 0.9em;">
+                                                            💡 ${q.explanation}
+                                                        </div>
+                                                    ` : ''}
+                                                    <div class="question-meta">
+                                                        <span>📊 ${q.points} point(s)</span>
+                                                        <span>⏱️ ${q.timeLimitSeconds}s</span>
+                                                        <span>🔖 ${q.questionType}</span>
+                                                    </div>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Mettre à jour les statistiques
+            updateStats(tests);
+        }
+
+        // Mettre à jour les statistiques
+        function updateStats(tests) {
+            const totalObjectives = tests.reduce((sum, t) => sum + t.objectives.length, 0);
+            const totalQuestions = tests.reduce((sum, t) => sum + t.questions.length, 0);
+            
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="stat-card">
+                    <h3>${tests.length}</h3>
+                    <p>Tests CE6</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${totalObjectives}</h3>
+                    <p>Objectifs</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${totalQuestions}</h3>
+                    <p>Questions</p>
+                </div>
+                <div class="stat-card">
+                    <h3>132</h3>
+                    <p>Étudiants CE6</p>
+                </div>
+            `;
+        }
+
+        // Afficher une erreur
+        function showError(message) {
+            const loading = document.getElementById('loading');
+            const error = document.getElementById('error');
+            
+            loading.style.display = 'none';
+            error.style.display = 'block';
+            error.className = 'error';
+            error.innerHTML = `
+                <h3>❌ Erreur</h3>
+                <p>${message}</p>
+                <p style="margin-top: 10px;">
+                    <strong>Vérifications :</strong><br>
+                    1. Les services Docker sont-ils démarrés ? <code>docker-compose ps</code><br>
+                    2. L'API Gateway est-elle accessible ? <a href="http://localhost:8080/actuator/health" target="_blank">http://localhost:8080/actuator/health</a><br>
+                    3. La base de données contient-elle les tests ? Consulter les rapports de vérification.
+                </p>
+            `;
+        }
+
+        // Permettre la connexion avec Enter
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Initialisation de la page de visualisation CE6');
+            
+            // Ajouter listener pour Enter sur les champs
+            document.getElementById('emailInput')?.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') login();
+            });
+            document.getElementById('passwordInput')?.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') login();
+            });
+        });
+    </script>
+</body>
+</html>
+

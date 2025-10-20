@@ -1,0 +1,25 @@
+{
+  "model_name": "kmeans_ce6_maths_demo",
+  "n_clusters": 3,
+  "n_features": 12,
+  "n_training_samples": 200,
+  "trained_at": "2025-10-20T03:43:07.186335",
+  "metrics": {
+    "silhouetteScore": 0.3763161746459053,
+    "daviesBouldinIndex": 1.0675732521420231,
+    "calinskiHarabaszScore": 156.00633260073886,
+    "inertia": 928.8570448691214
+  },
+  "model_params": {
+    "init": "k-means++",
+    "n_init": 20,
+    "max_iter": 500,
+    "random_state": 42
+  },
+  "subject": "maths",
+  "level": "CE6",
+  "academic_year": "2024-2025",
+  "school": "École Fakih Abdessalam Ezzahraoui",
+  "description": "Modèle de démonstration CE6 maths avec données simulées",
+  "data_source": "Simulation (200 élèves)"
+}

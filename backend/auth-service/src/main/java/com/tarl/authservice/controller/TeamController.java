@@ -5,9 +5,12 @@ import com.tarl.authservice.dto.TeamResponseDTO;
 import com.tarl.authservice.service.TeamService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -97,7 +100,7 @@ public class TeamController {
     
     /**
      * PUT /api/teams/level/{level}
-     * Mettre à jour une équipe pédagogique
+     * Mettre à jour une équipe pédagogique (ADMIN uniquement)
      * 
      * Body: {
      *   "mathTeacherId": 1,
@@ -105,8 +108,9 @@ public class TeamController {
      *   "arabicTeacherId": 3
      * }
      */
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/level/{level}")
-    public ResponseEntity<TeamResponseDTO> updateTeam(
+    public ResponseEntity<?> updateTeam(
             @PathVariable String level,
             @RequestBody Map<String, Long> teamData) {
         log.info("PUT /api/teams/level/{} - Mise à jour de l'équipe", level);
@@ -116,13 +120,34 @@ public class TeamController {
             Long arabicTeacherId = teamData.get("arabicTeacherId");
             
             TeamResponseDTO updated = teamService.updateTeam(level, mathTeacherId, frenchTeacherId, arabicTeacherId);
+            log.info("Équipe {} mise à jour avec succès", level);
             return ResponseEntity.ok(updated);
+            
         } catch (RuntimeException e) {
-            log.error("Erreur lors de la mise à jour de l'équipe: {}", level, e);
-            return ResponseEntity.notFound().build();
+            log.error("Erreur de validation lors de la mise à jour de l'équipe {}: {}", level, e.getMessage());
+            
+            // Retourner un message d'erreur détaillé
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("error", "Validation failed");
+            errorResponse.put("message", e.getMessage());
+            errorResponse.put("level", level);
+            errorResponse.put("timestamp", System.currentTimeMillis());
+            
+            return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(errorResponse);
+                
         } catch (Exception e) {
-            log.error("Erreur lors de la mise à jour de l'équipe", e);
-            return ResponseEntity.internalServerError().build();
+            log.error("Erreur serveur lors de la mise à jour de l'équipe {}", level, e);
+            
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("error", "Internal server error");
+            errorResponse.put("message", "Une erreur inattendue s'est produite");
+            errorResponse.put("timestamp", System.currentTimeMillis());
+            
+            return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(errorResponse);
         }
     }
 }

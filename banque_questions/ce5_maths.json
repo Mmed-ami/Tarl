@@ -1,0 +1,57 @@
+{
+  "test_info": {
+    "niveau": "CE5",
+    "matiere": "maths",
+    "titre": "Test de Positionnement CE5 - Mathématiques",
+    "description": "Évaluation des compétences mathématiques niveau CE5",
+    "duree_minutes": 40,
+    "seuil_reussite": 65.0,
+    "nombre_objectifs": 10,
+    "nombre_questions": 30
+  },
+  "objectifs": [
+    {"numero": 1, "code": "CE5-MATH-OBJ-01", "titre": "Nombres jusqu'à 100 000", "domaine": "Numération"},
+    {"numero": 2, "code": "CE5-MATH-OBJ-02", "titre": "Addition et soustraction avancées", "domaine": "Calcul"},
+    {"numero": 3, "code": "CE5-MATH-OBJ-03", "titre": "Multiplication avancée", "domaine": "Calcul"},
+    {"numero": 4, "code": "CE5-MATH-OBJ-04", "titre": "Division avec reste", "domaine": "Calcul"},
+    {"numero": 5, "code": "CE5-MATH-OBJ-05", "titre": "Fractions simples", "domaine": "Numération"},
+    {"numero": 6, "code": "CE5-MATH-OBJ-06", "titre": "Nombres décimaux simples", "domaine": "Numération"},
+    {"numero": 7, "code": "CE5-MATH-OBJ-07", "titre": "Mesures et conversions", "domaine": "Mesures"},
+    {"numero": 8, "code": "CE5-MATH-OBJ-08", "titre": "Géométrie plane", "domaine": "Géométrie"},
+    {"numero": 9, "code": "CE5-MATH-OBJ-09", "titre": "Périmètre et aire simples", "domaine": "Mesures"},
+    {"numero": 10, "code": "CE5-MATH-OBJ-10", "titre": "Problèmes du quotidien", "domaine": "Problèmes"}
+  ],
+  "questions": [
+    {"id": 1, "objectif_numero": 1, "question": "Écris en chiffres : trois mille cinq cents", "type": "SHORT_ANSWER", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "3500", "explication": "Trois mille cinq cents = 3500", "points": 1.0, "duree_secondes": 90},
+    {"id": 2, "objectif_numero": 1, "question": "Compare : 3 450 ... 3 540", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "<", "options": ["<", ">", "="], "explication": "3450 < 3540", "points": 1.0, "duree_secondes": 90},
+    {"id": 3, "objectif_numero": 1, "question": "Quel est le chiffre des dizaines dans 45 782 ?", "type": "MULTIPLE_CHOICE", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "8", "options": ["2", "8", "7", "5"], "explication": "Le chiffre des dizaines est 8", "points": 2.0, "duree_secondes": 120},
+    {"id": 4, "objectif_numero": 2, "question": "Calcule : 345 + 189 = ?", "type": "SHORT_ANSWER", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "534", "explication": "345 + 189 = 534", "points": 1.0, "duree_secondes": 90},
+    {"id": 5, "objectif_numero": 2, "question": "Calcule : 800 - 267 = ?", "type": "SHORT_ANSWER", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "533", "explication": "800 - 267 = 533", "points": 1.0, "duree_secondes": 90},
+    {"id": 6, "objectif_numero": 2, "question": "Calcule : 3 456 + 2 789 = ?", "type": "SHORT_ANSWER", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "6245", "explication": "3456 + 2789 = 6245", "points": 2.0, "duree_secondes": 120},
+    {"id": 7, "objectif_numero": 3, "question": "Calcule : 45 × 3 = ?", "type": "SHORT_ANSWER", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "135", "explication": "45 × 3 = 135", "points": 1.0, "duree_secondes": 90},
+    {"id": 8, "objectif_numero": 3, "question": "Calcule : 27 × 8 = ?", "type": "SHORT_ANSWER", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "216", "explication": "27 × 8 = 216", "points": 1.0, "duree_secondes": 120},
+    {"id": 9, "objectif_numero": 3, "question": "Calcule : 56 × 12 = ?", "type": "SHORT_ANSWER", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "672", "explication": "56 × 12 = 672", "points": 2.0, "duree_secondes": 150},
+    {"id": 10, "objectif_numero": 4, "question": "Calcule : 84 ÷ 7 = ?", "type": "SHORT_ANSWER", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "12", "explication": "84 ÷ 7 = 12", "points": 1.0, "duree_secondes": 90},
+    {"id": 11, "objectif_numero": 4, "question": "Calcule : 125 ÷ 5 = ?", "type": "SHORT_ANSWER", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "25", "explication": "125 ÷ 5 = 25", "points": 1.0, "duree_secondes": 120},
+    {"id": 12, "objectif_numero": 4, "question": "Combien reste-t-il dans 47 ÷ 6 ?", "type": "SHORT_ANSWER", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "5", "explication": "47 = 6 × 7 + 5, reste = 5", "points": 2.0, "duree_secondes": 150},
+    {"id": 13, "objectif_numero": 5, "question": "Quelle fraction représente 1 part sur 4 ?", "type": "MULTIPLE_CHOICE", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "1/4", "options": ["1/4", "4/1", "1/2", "2/4"], "explication": "1 part sur 4 = 1/4", "points": 1.0, "duree_secondes": 90},
+    {"id": 14, "objectif_numero": 5, "question": "Compare : 1/2 ... 1/4", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": ">", "options": ["<", ">", "="], "explication": "1/2 > 1/4 (une moitié est plus grande qu'un quart)", "points": 1.0, "duree_secondes": 120},
+    {"id": 15, "objectif_numero": 5, "question": "Calcule : 1/2 de 10", "type": "SHORT_ANSWER", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "5", "explication": "1/2 de 10 = 10 ÷ 2 = 5", "points": 2.0, "duree_secondes": 150},
+    {"id": 16, "objectif_numero": 6, "question": "Écris en chiffres : cinq unités et trois dixièmes", "type": "SHORT_ANSWER", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "5.3", "explication": "5 unités et 3 dixièmes = 5,3", "points": 1.0, "duree_secondes": 90},
+    {"id": 17, "objectif_numero": 6, "question": "Compare : 2,5 ... 2,3", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": ">", "options": ["<", ">", "="], "explication": "2,5 > 2,3", "points": 1.0, "duree_secondes": 120},
+    {"id": 18, "objectif_numero": 6, "question": "Calcule : 3,5 + 2,2 = ?", "type": "SHORT_ANSWER", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "5.7", "explication": "3,5 + 2,2 = 5,7", "points": 2.0, "duree_secondes": 150},
+    {"id": 19, "objectif_numero": 7, "question": "Convertis : 2 m = ? cm", "type": "SHORT_ANSWER", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "200", "explication": "2 m = 200 cm", "points": 1.0, "duree_secondes": 90},
+    {"id": 20, "objectif_numero": 7, "question": "Convertis : 2 kg = ? g", "type": "SHORT_ANSWER", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "2000", "explication": "2 kg = 2000 g", "points": 1.0, "duree_secondes": 120},
+    {"id": 21, "objectif_numero": 7, "question": "Convertis : 3 L = ? cL", "type": "SHORT_ANSWER", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "300", "explication": "3 L = 300 cL", "points": 2.0, "duree_secondes": 150},
+    {"id": 22, "objectif_numero": 8, "question": "Combien de côtés a un pentagone ?", "type": "MULTIPLE_CHOICE", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "5", "options": ["4", "5", "6", "7"], "explication": "Un pentagone a 5 côtés", "points": 1.0, "duree_secondes": 60},
+    {"id": 23, "objectif_numero": 8, "question": "Un angle de 90° s'appelle ?", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "angle droit", "options": ["angle aigu", "angle droit", "angle obtus", "angle plat"], "explication": "90° = angle droit", "points": 1.0, "duree_secondes": 90},
+    {"id": 24, "objectif_numero": 8, "question": "Combien d'axes de symétrie a un rectangle ?", "type": "MULTIPLE_CHOICE", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "2", "options": ["1", "2", "3", "4"], "explication": "Un rectangle a 2 axes de symétrie", "points": 2.0, "duree_secondes": 120},
+    {"id": 25, "objectif_numero": 9, "question": "Périmètre d'un carré de côté 6 cm ?", "type": "SHORT_ANSWER", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "24", "explication": "P = 4 × 6 = 24 cm", "points": 1.0, "duree_secondes": 90},
+    {"id": 26, "objectif_numero": 9, "question": "Aire d'un carré de côté 5 cm ?", "type": "SHORT_ANSWER", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "25", "explication": "A = 5 × 5 = 25 cm²", "points": 1.0, "duree_secondes": 120},
+    {"id": 27, "objectif_numero": 9, "question": "Périmètre d'un rectangle 10 cm × 4 cm ?", "type": "SHORT_ANSWER", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "28", "explication": "P = 2 × (10 + 4) = 28 cm", "points": 2.0, "duree_secondes": 120},
+    {"id": 28, "objectif_numero": 10, "question": "J'ai 30 bonbons pour 6 enfants. Combien par enfant ?", "type": "SHORT_ANSWER", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "5", "explication": "30 ÷ 6 = 5 bonbons", "points": 1.0, "duree_secondes": 120},
+    {"id": 29, "objectif_numero": 10, "question": "Si 2 stylos coûtent 10 DH, combien pour 4 ?", "type": "SHORT_ANSWER", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "20", "explication": "4 stylos = 2 × 10 = 20 DH", "points": 2.0, "duree_secondes": 150},
+    {"id": 30, "objectif_numero": 10, "question": "Ali a 80 DH. Il achète 3 cahiers à 15 DH. Reste ?", "type": "SHORT_ANSWER", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "35", "explication": "80 - (3 × 15) = 80 - 45 = 35 DH", "points": 2.0, "duree_secondes": 150}
+  ]
+}
+

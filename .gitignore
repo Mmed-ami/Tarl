@@ -1,54 +1,114 @@
-# Dependencies
+# ============================================================================
+# PLATEFORME TARL - .gitignore
+# ============================================================================
+
+# ===== Dependencies =====
 node_modules/
 frontend/node_modules/
 */node_modules/
 package-lock.json
+.pnp
+.pnp.js
 
-# Build outputs
+# ===== Build outputs =====
 backend/*/target/
 frontend/build/
 frontend/dist/
 *.class
+build/
+dist/
+out/
 
-# IDE
+# ===== IDE & Editors =====
 .idea/
 .vscode/
 *.iml
 .DS_Store
 *.swp
 *.swo
+*.swn
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
 
-# Logs
+# ===== Logs =====
 *.log
 logs/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+lerna-debug.log*
+backend/**/*.log
+frontend/**/*.log
 
-# Environment files
+# ===== Environment files =====
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 *.env
+!.env.example
 
-# Database backups
+# ===== Database =====
+# Backups
 *.sql.backup
 *.backup
-archive/backups/
+*.dump
+archive/backups/*.sql
+archive/backups/*.backup
 
-# Temporary files
+# Fichiers temporaires SQL
+database/*_temp.sql
+database/test_*.sql
+database/backup_*.sql
+
+# Fichiers CSV/Excel temporaires
+database/*.csv
+database/*.xlsx
+!database/example_*.csv
+
+# ===== Temporary files =====
 test_diagrams/
 test_graphviz/
 temp/
 tmp/
+*.tmp
+*_temp.*
+*_backup.*
 
-# OS files
+# Fichiers temporaires avec emojis
+*✅*.md
+*⚡*.md
+*🎉*.md
+*🎯*.md
+*📊*.md
+*🧪*.md
+*🚀*.md
+!🧹_RAPPORT_NETTOYAGE_*.md
+!🎯_BILAN_SESSION_COMPLET.md
+
+# Scripts utilitaires temporaires
+*.bat
+*.ps1
+!docker-compose*.yml
+!init-*.ps1
+!create-*.ps1
+!start-*.ps1
+
+# HTML de visualisation temporaires
+database/*.html
+database/resultats_*.txt
+
+# ===== OS files =====
 Thumbs.db
 .DS_Store
+ehthumbs.db
+Desktop.ini
 
-# Maven
+# ===== Maven =====
 target/
 pom.xml.tag
 pom.xml.releaseBackup
@@ -60,14 +120,16 @@ buildNumber.properties
 .mvn/timing.properties
 .mvn/wrapper/maven-wrapper.jar
 
-# Java
+# ===== Java =====
 *.class
 *.jar
 *.war
 *.ear
+*.nar
 hs_err_pid*
+replay_pid*
 
-# Python
+# ===== Python =====
 __pycache__/
 *.py[cod]
 *$py.class
@@ -76,7 +138,69 @@ __pycache__/
 env/
 venv/
 ENV/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
 
-# Sensitive data (important pour la sécurité)
+# ===== Docker =====
+# Ne pas ignorer docker-compose.yml, mais ignorer les overrides locaux
+docker-compose.override.yml
+*.docker
+.dockerignore.local
+
+# ===== React/Node =====
+# Testing
+coverage/
+.nyc_output/
+
+# Production
+/build
+
+# Misc
+.cache
+.parcel-cache
+.next
+.nuxt
+.vuepress/dist
+
+# ===== Sensitive data (SÉCURITÉ) =====
 database/passwords.txt
 **/credentials.txt
+**/secrets.txt
+*.pem
+*.key
+*.cert
+*.crt
+id_rsa*
+*.p12
+*.pfx
+
+# ===== Archives (garder la structure, pas le contenu détaillé) =====
+archive/cleanup_backup_*/
+archive/documentation-ancienne/
+archive/scripts-sql-temp/*_backup_*.sql
+
+# ===== Rapport PFE =====
+rapport_pfe/*.docx
+rapport_pfe/*.pdf
+!rapport_pfe/RAPPORT_FINAL.pdf
+
+# ===== Banque questions =====
+banque_questions/*.xlsx
+banque_questions/*.csv
+!banque_questions/template_*.xlsx
+
+# ===== Fichiers spécifiques TARL =====
+# Fichiers de session temporaires
+*SESSION_TEMP*.md
+*DIAGNOSTIC*.txt
+*VERIFICATION_*.html
+
+# Fichiers d'export temporaires
+export_*.json
+export_*.csv
+export_*.xlsx
+
+# Fichiers de métriques temporaires
+metrics_*.json
+stats_*.json

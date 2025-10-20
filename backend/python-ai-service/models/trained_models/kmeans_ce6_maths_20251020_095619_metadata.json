@@ -1,0 +1,46 @@
+{
+  "model_info": {
+    "algorithm": "KMeans",
+    "n_clusters": 3,
+    "n_features": 17,
+    "n_samples": 200,
+    "trained_at": "2025-10-20T09:56:19.153680",
+    "feature_names": [
+      "score_global",
+      "error_rate_obj1",
+      "error_rate_obj2",
+      "error_rate_obj3",
+      "error_rate_obj4",
+      "error_rate_obj5",
+      "error_rate_obj6",
+      "error_rate_obj7",
+      "error_rate_obj8",
+      "error_rate_obj9",
+      "error_rate_obj10",
+      "avg_time_per_question",
+      "difficulty_level",
+      "questions_non_repondues",
+      "taux_abandon",
+      "consistance_reponses",
+      "error_type"
+    ]
+  },
+  "training_params": {
+    "init": "k-means++",
+    "n_init": 20,
+    "max_iter": 500,
+    "random_state": 42,
+    "algorithm": "lloyd"
+  },
+  "metrics": {
+    "silhouette_score": 0.4359515749004524,
+    "davies_bouldin_score": 0.8141187758862191,
+    "calinski_harabasz_score": 310.20434552036744,
+    "inertia": 771.2176380182193
+  },
+  "cluster_stats": [
+    {
+      "cluster_id": 0,
+      "size": 40,
+      "percentage": 20.0,
+      "features_mean": 

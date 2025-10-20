@@ -1,0 +1,58 @@
+{
+  "test_info": {
+    "niveau": "CE5",
+    "matiere": "arabe",
+    "titre": "Test de Positionnement CE5 - Arabe",
+    "titre_ar": "اختبار تحديد المستوى الخامس - اللغة العربية",
+    "description": "Évaluation des compétences en langue arabe niveau CE5",
+    "duree_minutes": 40,
+    "seuil_reussite": 65.0,
+    "nombre_objectifs": 10,
+    "nombre_questions": 30
+  },
+  "objectifs": [
+    {"numero": 1, "code": "CE5-ARAB-OBJ-01", "titre": "القراءة الصحيحة", "titre_fr": "Lecture correcte", "domaine": "القراءة"},
+    {"numero": 2, "code": "CE5-ARAB-OBJ-02", "titre": "الفهم", "titre_fr": "Compréhension", "domaine": "الفهم"},
+    {"numero": 3, "code": "CE5-ARAB-OBJ-03", "titre": "النحو", "titre_fr": "Grammaire", "domaine": "النحو"},
+    {"numero": 4, "code": "CE5-ARAB-OBJ-04", "titre": "الصرف", "titre_fr": "Conjugaison", "domaine": "الصرف"},
+    {"numero": 5, "code": "CE5-ARAB-OBJ-05", "titre": "المفردات", "titre_fr": "Vocabulaire", "domaine": "المفردات"},
+    {"numero": 6, "code": "CE5-ARAB-OBJ-06", "titre": "الإملاء", "titre_fr": "Orthographe", "domaine": "الإملاء"},
+    {"numero": 7, "code": "CE5-ARAB-OBJ-07", "titre": "التعبير", "titre_fr": "Expression", "domaine": "التعبير"},
+    {"numero": 8, "code": "CE5-ARAB-OBJ-08", "titre": "الشعر", "titre_fr": "Poésie", "domaine": "الشعر"},
+    {"numero": 9, "code": "CE5-ARAB-OBJ-09", "titre": "النصوص الدينية", "titre_fr": "Textes religieux", "domaine": "الدين"},
+    {"numero": 10, "code": "CE5-ARAB-OBJ-10", "titre": "الثقافة", "titre_fr": "Culture", "domaine": "الثقافة"}
+  ],
+  "questions": [
+    {"id": 1, "objectif_numero": 1, "question": "أي كلمة تبدأ بحرف \"س\"؟", "type": "MULTIPLE_CHOICE", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "سمك", "options": ["قلم", "سمك", "باب", "نافذة"], "explication": "سمك يبدأ بالسين", "points": 1.0, "duree_secondes": 90},
+    {"id": 2, "objectif_numero": 1, "question": "كم حرفا في كلمة \"تلميذ\" ؟", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "5", "options": ["4", "5", "6", "7"], "explication": "تلميذ: ت-ل-م-ي-ذ = 5 حروف", "points": 1.0, "duree_secondes": 90},
+    {"id": 3, "objectif_numero": 1, "question": "كيف تُقرأ كلمة \"الْكِتَابُ\" ؟", "type": "MULTIPLE_CHOICE", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "الكِتَابُ", "options": ["الكَتَابُ", "الكِتَابُ", "الكُتَابُ", "الكِتَابِ"], "explication": "الكِتَابُ - الكاف مكسورة", "points": 2.0, "duree_secondes": 120},
+    {"id": 4, "objectif_numero": 2, "question": "ما معنى كلمة \"سَرِيع\" ؟", "type": "MULTIPLE_CHOICE", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "rapide", "options": ["lent", "rapide", "grand", "petit"], "explication": "سريع = rapide", "points": 1.0, "duree_secondes": 60},
+    {"id": 5, "objectif_numero": 2, "question": "ما عكس كلمة \"طَوِيل\" ؟", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "قَصِير", "options": ["عَرِيض", "ضَيِّق", "قَصِير", "كَبِير"], "explication": "طويل ≠ قصير", "points": 1.0, "duree_secondes": 90},
+    {"id": 6, "objectif_numero": 2, "question": "اقرأ: \"يحب محمد الرياضة\". ماذا يحب محمد ؟", "type": "MULTIPLE_CHOICE", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "الرياضة", "options": ["القراءة", "الموسيقى", "الرياضة", "الرسم"], "explication": "يحب محمد الرياضة", "points": 2.0, "duree_secondes": 120},
+    {"id": 7, "objectif_numero": 3, "question": "في \"يلعب الطفل\" ما الفعل؟", "type": "MULTIPLE_CHOICE", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "يلعب", "options": ["يلعب", "الطفل", "في"], "explication": "الفعل: يلعب", "points": 1.0, "duree_secondes": 90},
+    {"id": 8, "objectif_numero": 3, "question": "ما الفاعل في \"يدرس الطالب الدرس\"؟", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "الطالب", "options": ["يدرس", "الطالب", "الدرس"], "explication": "الفاعل: الطالب", "points": 1.0, "duree_secondes": 120},
+    {"id": 9, "objectif_numero": 3, "question": "ما المفعول به في \"كتب الولد الواجب\"؟", "type": "MULTIPLE_CHOICE", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "الواجب", "options": ["كتب", "الولد", "الواجب"], "explication": "المفعول به: الواجب", "points": 2.0, "duree_secondes": 120},
+    {"id": 10, "objectif_numero": 4, "question": "صرّف \"كتب\" مع \"أنا\" في الماضي", "type": "MULTIPLE_CHOICE", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "كَتَبْتُ", "options": ["كَتَبَ", "كَتَبْتُ", "أَكْتُبُ", "كَتَبْنَا"], "explication": "أنا كتبتُ", "points": 1.0, "duree_secondes": 90},
+    {"id": 11, "objectif_numero": 4, "question": "صرّف \"ذهب\" مع \"هي\" في الماضي", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "ذَهَبَتْ", "options": ["ذَهَبَ", "ذَهَبَتْ", "تَذْهَبُ", "ذَهَبْتُ"], "explication": "هي ذهبت", "points": 1.0, "duree_secondes": 120},
+    {"id": 12, "objectif_numero": 4, "question": "صرّف \"لعب\" مع \"نحن\" في المضارع", "type": "MULTIPLE_CHOICE", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "نَلْعَبُ", "options": ["لَعِبَ", "يَلْعَبُ", "نَلْعَبُ", "تَلْعَبُ"], "explication": "نحن نلعب", "points": 2.0, "duree_secondes": 120},
+    {"id": 13, "objectif_numero": 5, "question": "ما معنى كلمة \"شَجَرَة\" ؟", "type": "MULTIPLE_CHOICE", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "arbre", "options": ["fleur", "arbre", "herbe", "fruit"], "explication": "شجرة = arbre", "points": 1.0, "duree_secondes": 60},
+    {"id": 14, "objectif_numero": 5, "question": "ما جمع كلمة \"طالِب\" ؟", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "طُلاّب", "options": ["طالبان", "طُلاّب", "طالبون", "طالبات"], "explication": "طالب → طلاّب", "points": 1.0, "duree_secondes": 90},
+    {"id": 15, "objectif_numero": 5, "question": "ما مؤنث كلمة \"طالِب\" ؟", "type": "MULTIPLE_CHOICE", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "طالِبَة", "options": ["طالِب", "طالِبَة", "طُلاّب", "طالبات"], "explication": "طالب → طالبة", "points": 2.0, "duree_secondes": 90},
+    {"id": 16, "objectif_numero": 6, "question": "كيف تُكتب الهمزة في كلمة \"أَكَلَ\" ؟", "type": "MULTIPLE_CHOICE", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "على الألف", "options": ["على الألف", "على الواو", "على الياء", "على السطر"], "explication": "أكل - الهمزة على الألف", "points": 1.0, "duree_secondes": 90},
+    {"id": 17, "objectif_numero": 6, "question": "أي كلمة مكتوبة بشكل صحيح ؟", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "كَتَبَ", "options": ["كتابَ", "كَتَبَ", "كتاب", "كَتِبَ"], "explication": "كَتَبَ - الكتابة الصحيحة", "points": 1.0, "duree_secondes": 90},
+    {"id": 18, "objectif_numero": 6, "question": "كيف تُكتب التاء في نهاية \"مَدْرَسَة\" ؟", "type": "MULTIPLE_CHOICE", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "تاء مربوطة", "options": ["تاء مفتوحة", "تاء مربوطة", "هاء", "لا شيء"], "explication": "مدرسة - تاء مربوطة ة", "points": 2.0, "duree_secondes": 120},
+    {"id": 19, "objectif_numero": 7, "question": "ما علامة الترقيم للسؤال ؟", "type": "MULTIPLE_CHOICE", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "؟", "options": [".", "؟", "!", "،"], "explication": "علامة السؤال: ؟", "points": 1.0, "duree_secondes": 60},
+    {"id": 20, "objectif_numero": 7, "question": "ما نوع الجملة \"اجْلِسْ\" ؟", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "جملة أمر", "options": ["جملة خبرية", "جملة استفهامية", "جملة أمر", "جملة تعجبية"], "explication": "اجلس = فعل أمر", "points": 1.0, "duree_secondes": 90},
+    {"id": 21, "objectif_numero": 7, "question": "رتب الكلمات: \"في / الطفل / يلعب / الحديقة\"", "type": "SHORT_ANSWER", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "يلعب الطفل في الحديقة", "explication": "الترتيب الصحيح: الفعل + الفاعل + المكان", "points": 2.0, "duree_secondes": 120},
+    {"id": 22, "objectif_numero": 8, "question": "ما اسم جزء من الشعر ؟", "type": "MULTIPLE_CHOICE", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "بَيْت", "options": ["جُملة", "بَيْت", "كَلِمَة", "فِقْرَة"], "explication": "جزء من الشعر = البيت", "points": 1.0, "duree_secondes": 60},
+    {"id": 23, "objectif_numero": 8, "question": "ما القافية ؟", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "نهاية البيت", "options": ["بداية البيت", "وسط البيت", "نهاية البيت", "عدد الكلمات"], "explication": "القافية = نهاية البيت", "points": 1.0, "duree_secondes": 90},
+    {"id": 24, "objectif_numero": 8, "question": "كم بيتا في المثنى ؟", "type": "MULTIPLE_CHOICE", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "2", "options": ["2", "3", "4", "6"], "explication": "المثنى = بيتان", "points": 2.0, "duree_secondes": 90},
+    {"id": 25, "objectif_numero": 9, "question": "كم سورة في القرآن ؟", "type": "MULTIPLE_CHOICE", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "114", "options": ["100", "110", "114", "120"], "explication": "القرآن = 114 سورة", "points": 1.0, "duree_secondes": 60},
+    {"id": 26, "objectif_numero": 9, "question": "ما أطول سورة في القرآن ؟", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "البقرة", "options": ["الفاتحة", "البقرة", "آل عمران", "النساء"], "explication": "أطول سورة = البقرة", "points": 1.0, "duree_secondes": 90},
+    {"id": 27, "objectif_numero": 9, "question": "كم ركعة في صلاة المغرب ؟", "type": "MULTIPLE_CHOICE", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "3", "options": ["2", "3", "4", "5"], "explication": "المغرب = 3 ركعات", "points": 2.0, "duree_secondes": 120},
+    {"id": 28, "objectif_numero": 10, "question": "ما عاصمة المغرب ؟", "type": "MULTIPLE_CHOICE", "difficulte": "FACILE", "ordre_difficulte": 1, "reponse_correcte": "الرباط", "options": ["الدار البيضاء", "الرباط", "فاس", "مراكش"], "explication": "عاصمة المغرب = الرباط", "points": 1.0, "duree_secondes": 60},
+    {"id": 29, "objectif_numero": 10, "question": "ما اللغتان الرسميتان في المغرب ؟", "type": "MULTIPLE_CHOICE", "difficulte": "MOYENNE", "ordre_difficulte": 2, "reponse_correcte": "العربية والأمازيغية", "options": ["العربية والفرنسية", "العربية والأمازيغية", "العربية والإنجليزية", "الأمازيغية والفرنسية"], "explication": "اللغتان الرسميتان: العربية والأمازيغية", "points": 1.0, "duree_secondes": 90},
+    {"id": 30, "objectif_numero": 10, "question": "من هو شاعر \"البردة\" ؟", "type": "MULTIPLE_CHOICE", "difficulte": "DIFFICILE", "ordre_difficulte": 3, "reponse_correcte": "البوصيري", "options": ["أحمد شوقي", "البوصيري", "المتنبي", "أبو القاسم الشابي"], "explication": "شاعر البردة = البوصيري", "points": 2.0, "duree_secondes": 120}
+  ]
+}
+

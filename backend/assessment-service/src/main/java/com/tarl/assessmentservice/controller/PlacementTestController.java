@@ -13,10 +13,10 @@ import java.util.List;
 /**
  * Controller pour la gestion des tests de positionnement
  * Conforme à la nouvelle logique : tests spécifiques par niveau/matière
+ * Note: CORS est géré par le Gateway
  */
 @RestController
 @RequestMapping("/api/tests")
-@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173"})
 public class PlacementTestController {
 
     @Autowired
@@ -24,6 +24,16 @@ public class PlacementTestController {
 
     @Autowired
     private TestAnalysisService testAnalysisService;
+
+    /**
+     * Récupère tous les tests disponibles
+     * GET /api/tests
+     */
+    @GetMapping
+    public ResponseEntity<List<PlacementTestDTO>> getAllTests() {
+        List<PlacementTestDTO> tests = placementTestService.getAllTests();
+        return ResponseEntity.ok(tests);
+    }
 
     /**
      * Récupère un test par niveau et matière
@@ -56,11 +66,11 @@ public class PlacementTestController {
      * POST /api/tests/{testId}/submit
      */
     @PostMapping("/{testId}/submit")
-    public ResponseEntity<TestResultDTO> submitTest(
+    public ResponseEntity<TestResultSummaryDTO> submitTest(
             @PathVariable Long testId,
             @Valid @RequestBody TestSubmissionDTO submission) {
         
-        TestResultDTO result = testAnalysisService.saveAndAnalyzeTest(testId, submission);
+        TestResultSummaryDTO result = testAnalysisService.saveAndAnalyzeTest(testId, submission);
         return ResponseEntity.ok(result);
     }
 
@@ -141,6 +151,49 @@ public class PlacementTestController {
     public ResponseEntity<Void> deleteTest(@PathVariable Long testId) {
         placementTestService.deleteTest(testId);
         return ResponseEntity.ok().build();
+    }
+
+    /**
+     * Vérifie si un élève a déjà passé un test
+     * GET /api/tests/{testId}/check-completed/{studentId}
+     */
+    @GetMapping("/{testId}/check-completed/{studentId}")
+    public ResponseEntity<Boolean> checkIfTestCompleted(
+            @PathVariable Long testId,
+            @PathVariable Long studentId) {
+        
+        boolean hasCompleted = testAnalysisService.hasStudentCompletedTest(testId, studentId);
+        return ResponseEntity.ok(hasCompleted);
+    }
+
+    /**
+     * Récupère tous les résultats de tests (pour le directeur)
+     * GET /api/tests/all-results
+     */
+    @GetMapping("/all-results")
+    public ResponseEntity<List<TestResultDTO>> getAllTestResults() {
+        List<TestResultDTO> results = testAnalysisService.getAllTestResults();
+        return ResponseEntity.ok(results);
+    }
+
+    /**
+     * Récupère les résultats de tests filtrés par matière
+     * GET /api/tests/results-by-subject/{subject}
+     */
+    @GetMapping("/results-by-subject/{subject}")
+    public ResponseEntity<List<TestResultDTO>> getResultsBySubject(@PathVariable String subject) {
+        List<TestResultDTO> results = testAnalysisService.getResultsBySubject(subject);
+        return ResponseEntity.ok(results);
+    }
+
+    /**
+     * Récupère les résultats de tests filtrés par niveau
+     * GET /api/tests/results-by-level/{level}
+     */
+    @GetMapping("/results-by-level/{level}")
+    public ResponseEntity<List<TestResultDTO>> getResultsByLevel(@PathVariable String level) {
+        List<TestResultDTO> results = testAnalysisService.getResultsByLevel(level);
+        return ResponseEntity.ok(results);
     }
 
     /**

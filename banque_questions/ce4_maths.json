@@ -1,0 +1,556 @@
+{
+  "test_info": {
+    "niveau": "CE4",
+    "matiere": "maths",
+    "titre": "Test de Positionnement CE4 - Maths",
+    "description": "Évaluation des compétences niveau CE4",
+    "duree_minutes": 30,
+    "seuil_reussite": 62,
+    "nombre_objectifs": 10,
+    "nombre_questions": 30
+  },
+  "objectifs": [
+    {
+      "numero": 1,
+      "code": "CE4-MATH-OBJ-01",
+      "titre": "Objectif 1",
+      "domaine": "Domaine 1"
+    },
+    {
+      "numero": 2,
+      "code": "CE4-MATH-OBJ-02",
+      "titre": "Objectif 2",
+      "domaine": "Domaine 2"
+    },
+    {
+      "numero": 3,
+      "code": "CE4-MATH-OBJ-03",
+      "titre": "Objectif 3",
+      "domaine": "Domaine 3"
+    },
+    {
+      "numero": 4,
+      "code": "CE4-MATH-OBJ-04",
+      "titre": "Objectif 4",
+      "domaine": "Domaine 4"
+    },
+    {
+      "numero": 5,
+      "code": "CE4-MATH-OBJ-05",
+      "titre": "Objectif 5",
+      "domaine": "Domaine 5"
+    },
+    {
+      "numero": 6,
+      "code": "CE4-MATH-OBJ-06",
+      "titre": "Objectif 6",
+      "domaine": "Domaine 6"
+    },
+    {
+      "numero": 7,
+      "code": "CE4-MATH-OBJ-07",
+      "titre": "Objectif 7",
+      "domaine": "Domaine 7"
+    },
+    {
+      "numero": 8,
+      "code": "CE4-MATH-OBJ-08",
+      "titre": "Objectif 8",
+      "domaine": "Domaine 8"
+    },
+    {
+      "numero": 9,
+      "code": "CE4-MATH-OBJ-09",
+      "titre": "Objectif 9",
+      "domaine": "Domaine 9"
+    },
+    {
+      "numero": 10,
+      "code": "CE4-MATH-OBJ-10",
+      "titre": "Objectif 10",
+      "domaine": "Domaine 10"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "objectif_numero": 1,
+      "question": "Question 1 - Objectif 1 (FACILE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "FACILE",
+      "ordre_difficulte": 1,
+      "reponse_correcte": "reponse_1",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 1",
+      "points": 1.0,
+      "duree_secondes": 90
+    },
+    {
+      "id": 2,
+      "objectif_numero": 1,
+      "question": "Question 2 - Objectif 1 (MOYENNE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "MOYENNE",
+      "ordre_difficulte": 2,
+      "reponse_correcte": "reponse_2",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 2",
+      "points": 1.0,
+      "duree_secondes": 120
+    },
+    {
+      "id": 3,
+      "objectif_numero": 1,
+      "question": "Question 3 - Objectif 1 (DIFFICILE)",
+      "type": "SHORT_ANSWER",
+      "difficulte": "DIFFICILE",
+      "ordre_difficulte": 3,
+      "reponse_correcte": "reponse_3",
+      "explication": "Explication pour la question 3",
+      "points": 2.0,
+      "duree_secondes": 150
+    },
+    {
+      "id": 4,
+      "objectif_numero": 2,
+      "question": "Question 4 - Objectif 2 (FACILE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "FACILE",
+      "ordre_difficulte": 1,
+      "reponse_correcte": "reponse_4",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 4",
+      "points": 1.0,
+      "duree_secondes": 90
+    },
+    {
+      "id": 5,
+      "objectif_numero": 2,
+      "question": "Question 5 - Objectif 2 (MOYENNE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "MOYENNE",
+      "ordre_difficulte": 2,
+      "reponse_correcte": "reponse_5",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 5",
+      "points": 1.0,
+      "duree_secondes": 120
+    },
+    {
+      "id": 6,
+      "objectif_numero": 2,
+      "question": "Question 6 - Objectif 2 (DIFFICILE)",
+      "type": "SHORT_ANSWER",
+      "difficulte": "DIFFICILE",
+      "ordre_difficulte": 3,
+      "reponse_correcte": "reponse_6",
+      "explication": "Explication pour la question 6",
+      "points": 2.0,
+      "duree_secondes": 150
+    },
+    {
+      "id": 7,
+      "objectif_numero": 3,
+      "question": "Question 7 - Objectif 3 (FACILE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "FACILE",
+      "ordre_difficulte": 1,
+      "reponse_correcte": "reponse_7",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 7",
+      "points": 1.0,
+      "duree_secondes": 90
+    },
+    {
+      "id": 8,
+      "objectif_numero": 3,
+      "question": "Question 8 - Objectif 3 (MOYENNE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "MOYENNE",
+      "ordre_difficulte": 2,
+      "reponse_correcte": "reponse_8",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 8",
+      "points": 1.0,
+      "duree_secondes": 120
+    },
+    {
+      "id": 9,
+      "objectif_numero": 3,
+      "question": "Question 9 - Objectif 3 (DIFFICILE)",
+      "type": "SHORT_ANSWER",
+      "difficulte": "DIFFICILE",
+      "ordre_difficulte": 3,
+      "reponse_correcte": "reponse_9",
+      "explication": "Explication pour la question 9",
+      "points": 2.0,
+      "duree_secondes": 150
+    },
+    {
+      "id": 10,
+      "objectif_numero": 4,
+      "question": "Question 10 - Objectif 4 (FACILE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "FACILE",
+      "ordre_difficulte": 1,
+      "reponse_correcte": "reponse_10",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 10",
+      "points": 1.0,
+      "duree_secondes": 90
+    },
+    {
+      "id": 11,
+      "objectif_numero": 4,
+      "question": "Question 11 - Objectif 4 (MOYENNE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "MOYENNE",
+      "ordre_difficulte": 2,
+      "reponse_correcte": "reponse_11",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 11",
+      "points": 1.0,
+      "duree_secondes": 120
+    },
+    {
+      "id": 12,
+      "objectif_numero": 4,
+      "question": "Question 12 - Objectif 4 (DIFFICILE)",
+      "type": "SHORT_ANSWER",
+      "difficulte": "DIFFICILE",
+      "ordre_difficulte": 3,
+      "reponse_correcte": "reponse_12",
+      "explication": "Explication pour la question 12",
+      "points": 2.0,
+      "duree_secondes": 150
+    },
+    {
+      "id": 13,
+      "objectif_numero": 5,
+      "question": "Question 13 - Objectif 5 (FACILE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "FACILE",
+      "ordre_difficulte": 1,
+      "reponse_correcte": "reponse_13",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 13",
+      "points": 1.0,
+      "duree_secondes": 90
+    },
+    {
+      "id": 14,
+      "objectif_numero": 5,
+      "question": "Question 14 - Objectif 5 (MOYENNE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "MOYENNE",
+      "ordre_difficulte": 2,
+      "reponse_correcte": "reponse_14",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 14",
+      "points": 1.0,
+      "duree_secondes": 120
+    },
+    {
+      "id": 15,
+      "objectif_numero": 5,
+      "question": "Question 15 - Objectif 5 (DIFFICILE)",
+      "type": "SHORT_ANSWER",
+      "difficulte": "DIFFICILE",
+      "ordre_difficulte": 3,
+      "reponse_correcte": "reponse_15",
+      "explication": "Explication pour la question 15",
+      "points": 2.0,
+      "duree_secondes": 150
+    },
+    {
+      "id": 16,
+      "objectif_numero": 6,
+      "question": "Question 16 - Objectif 6 (FACILE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "FACILE",
+      "ordre_difficulte": 1,
+      "reponse_correcte": "reponse_16",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 16",
+      "points": 1.0,
+      "duree_secondes": 90
+    },
+    {
+      "id": 17,
+      "objectif_numero": 6,
+      "question": "Question 17 - Objectif 6 (MOYENNE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "MOYENNE",
+      "ordre_difficulte": 2,
+      "reponse_correcte": "reponse_17",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 17",
+      "points": 1.0,
+      "duree_secondes": 120
+    },
+    {
+      "id": 18,
+      "objectif_numero": 6,
+      "question": "Question 18 - Objectif 6 (DIFFICILE)",
+      "type": "SHORT_ANSWER",
+      "difficulte": "DIFFICILE",
+      "ordre_difficulte": 3,
+      "reponse_correcte": "reponse_18",
+      "explication": "Explication pour la question 18",
+      "points": 2.0,
+      "duree_secondes": 150
+    },
+    {
+      "id": 19,
+      "objectif_numero": 7,
+      "question": "Question 19 - Objectif 7 (FACILE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "FACILE",
+      "ordre_difficulte": 1,
+      "reponse_correcte": "reponse_19",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 19",
+      "points": 1.0,
+      "duree_secondes": 90
+    },
+    {
+      "id": 20,
+      "objectif_numero": 7,
+      "question": "Question 20 - Objectif 7 (MOYENNE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "MOYENNE",
+      "ordre_difficulte": 2,
+      "reponse_correcte": "reponse_20",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 20",
+      "points": 1.0,
+      "duree_secondes": 120
+    },
+    {
+      "id": 21,
+      "objectif_numero": 7,
+      "question": "Question 21 - Objectif 7 (DIFFICILE)",
+      "type": "SHORT_ANSWER",
+      "difficulte": "DIFFICILE",
+      "ordre_difficulte": 3,
+      "reponse_correcte": "reponse_21",
+      "explication": "Explication pour la question 21",
+      "points": 2.0,
+      "duree_secondes": 150
+    },
+    {
+      "id": 22,
+      "objectif_numero": 8,
+      "question": "Question 22 - Objectif 8 (FACILE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "FACILE",
+      "ordre_difficulte": 1,
+      "reponse_correcte": "reponse_22",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 22",
+      "points": 1.0,
+      "duree_secondes": 90
+    },
+    {
+      "id": 23,
+      "objectif_numero": 8,
+      "question": "Question 23 - Objectif 8 (MOYENNE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "MOYENNE",
+      "ordre_difficulte": 2,
+      "reponse_correcte": "reponse_23",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 23",
+      "points": 1.0,
+      "duree_secondes": 120
+    },
+    {
+      "id": 24,
+      "objectif_numero": 8,
+      "question": "Question 24 - Objectif 8 (DIFFICILE)",
+      "type": "SHORT_ANSWER",
+      "difficulte": "DIFFICILE",
+      "ordre_difficulte": 3,
+      "reponse_correcte": "reponse_24",
+      "explication": "Explication pour la question 24",
+      "points": 2.0,
+      "duree_secondes": 150
+    },
+    {
+      "id": 25,
+      "objectif_numero": 9,
+      "question": "Question 25 - Objectif 9 (FACILE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "FACILE",
+      "ordre_difficulte": 1,
+      "reponse_correcte": "reponse_25",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 25",
+      "points": 1.0,
+      "duree_secondes": 90
+    },
+    {
+      "id": 26,
+      "objectif_numero": 9,
+      "question": "Question 26 - Objectif 9 (MOYENNE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "MOYENNE",
+      "ordre_difficulte": 2,
+      "reponse_correcte": "reponse_26",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 26",
+      "points": 1.0,
+      "duree_secondes": 120
+    },
+    {
+      "id": 27,
+      "objectif_numero": 9,
+      "question": "Question 27 - Objectif 9 (DIFFICILE)",
+      "type": "SHORT_ANSWER",
+      "difficulte": "DIFFICILE",
+      "ordre_difficulte": 3,
+      "reponse_correcte": "reponse_27",
+      "explication": "Explication pour la question 27",
+      "points": 2.0,
+      "duree_secondes": 150
+    },
+    {
+      "id": 28,
+      "objectif_numero": 10,
+      "question": "Question 28 - Objectif 10 (FACILE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "FACILE",
+      "ordre_difficulte": 1,
+      "reponse_correcte": "reponse_28",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 28",
+      "points": 1.0,
+      "duree_secondes": 90
+    },
+    {
+      "id": 29,
+      "objectif_numero": 10,
+      "question": "Question 29 - Objectif 10 (MOYENNE)",
+      "type": "MULTIPLE_CHOICE",
+      "difficulte": "MOYENNE",
+      "ordre_difficulte": 2,
+      "reponse_correcte": "reponse_29",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explication": "Explication pour la question 29",
+      "points": 1.0,
+      "duree_secondes": 120
+    },
+    {
+      "id": 30,
+      "objectif_numero": 10,
+      "question": "Question 30 - Objectif 10 (DIFFICILE)",
+      "type": "SHORT_ANSWER",
+      "difficulte": "DIFFICILE",
+      "ordre_difficulte": 3,
+      "reponse_correcte": "reponse_30",
+      "explication": "Explication pour la question 30",
+      "points": 2.0,
+      "duree_secondes": 150
+    }
+  ]
+}

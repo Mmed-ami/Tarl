@@ -12,10 +12,10 @@ import java.util.List;
 /**
  * Controller pour la gestion des questions
  * Conforme à la nouvelle logique : 3 questions par objectif (easy/medium/hard)
+ * Note: CORS est géré par le Gateway
  */
 @RestController
 @RequestMapping("/api/questions")
-@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173"})
 public class QuestionController {
 
     @Autowired

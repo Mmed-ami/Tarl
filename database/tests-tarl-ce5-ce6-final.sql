@@ -26,7 +26,7 @@ BEGIN
     ) VALUES (
         'maths', 'CE5', 'CE5 - المستوى الخامس',
         'Test de positionnement mathématiques CE5 selon méthodologie TARL',
-        50, 22, 70.00, 5, true
+        40, 22, 70.00, 5, true
     ) RETURNING id INTO test_ce5_maths_id;
 
     -- === OBJECTIF 1 : Calcul numérique avancé ===
@@ -148,7 +148,7 @@ BEGIN
     ) VALUES (
         'maths', 'CE6', 'CE6 - المستوى السادس (الأعلى)',
         'Test de positionnement mathématiques CE6 - Niveau avancé selon méthodologie TARL',
-        60, 25, 70.00, 5, true
+        40, 25, 70.00, 5, true
     ) RETURNING id INTO test_ce6_maths_id;
 
     -- === OBJECTIF 1 : Calcul numérique expert ===

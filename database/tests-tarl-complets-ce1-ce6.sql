@@ -315,7 +315,7 @@ BEGIN
     ) VALUES (
         'maths', 'CE2', 'CE2 - المستوى الثاني',
         'Test de positionnement mathématiques CE2 selon méthodologie TARL',
-        35, 18, 70.00, 5, true
+        30, 18, 70.00, 5, true
     ) RETURNING id INTO test_ce2_maths_id;
 
     -- === OBJECTIF 1 : Numération avancée ===

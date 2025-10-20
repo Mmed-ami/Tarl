@@ -16,7 +16,13 @@ public class TestResultDTO {
     private Long testId;
     private Long studentId;
     private String studentName;
+    private String subject;
+    private String level;
     private Double scoreGlobal;
+    private Integer totalQuestions;
+    private Integer correctAnswers;
+    private Integer totalErrors;
+    private Integer totalTimeSeconds;
     private String recommendedLevel;
     private LocalDateTime completedAt;
 }

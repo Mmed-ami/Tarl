@@ -1,5 +1,6 @@
 # Build stage
-FROM maven:3.8.5-openjdk-17 AS build
+ARG BASE_REGISTRY=public.ecr.aws/docker/library
+FROM ${BASE_REGISTRY}/maven:3.8.5-openjdk-17 AS build
 
 WORKDIR /app
 
@@ -9,11 +10,19 @@ COPY pom.xml .
 # Copy source code
 COPY src ./src
 
-# Build the application (dependencies will be downloaded during build)
-RUN mvn clean package -DskipTests -B
+# Build the application with resilient settings for flaky networks
+# -B batch mode; -e show errors; -V show versions; -DskipTests skip tests
+# -Dmaven.wagon.httpconnectionManager.maxTotal=50 and defaultMaxPerRoute to improve concurrency
+# -Dmaven.resolver.transport=wagon, -Dorg.slf4j.simpleLogger... to reduce noise
+# --no-transfer-progress to avoid slow consoles; -DretryFailedDeploymentCount=3 to retry
+RUN mvn -B -e -V --no-transfer-progress clean package -DskipTests \
+    -DretryFailedDeploymentCount=3 \
+    -Dmaven.wagon.httpconnectionManager.maxTotal=50 \
+    -Dmaven.wagon.httpconnectionManager.defaultMaxPerRoute=20
 
 # Production stage
-FROM openjdk:17-jdk-slim
+ARG BASE_REGISTRY=public.ecr.aws/docker/library
+FROM ${BASE_REGISTRY}/openjdk:17-jdk-slim
 
 WORKDIR /app
 

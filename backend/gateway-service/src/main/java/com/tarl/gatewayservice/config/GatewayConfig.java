@@ -85,6 +85,16 @@ public class GatewayConfig {
                                                 .path("/api/test-results/**")
                                                 .uri(assessmentServiceUrl))
 
+                                // Route vers le Assessment Service - Results (Statistics & Analytics)
+                                .route("results-service", r -> r
+                                                .path("/api/results/**")
+                                                .uri(assessmentServiceUrl))
+
+                                // Route vers le Assessment Service - Bilans
+                                .route("bilans-service", r -> r
+                                                .path("/api/bilans/**")
+                                                .uri(assessmentServiceUrl))
+
                                 // Route vers le Assessment Service - Test Sessions
                                 .route("test-sessions", r -> r
                                                 .path("/api/test-sessions/**")
@@ -113,6 +123,16 @@ public class GatewayConfig {
                                 // Route vers le Assessment Service - Positionnement Tests (français)
                                 .route("positionnement-tests", r -> r
                                                 .path("/api/positionnement-tests/**")
+                                                .uri(assessmentServiceUrl))
+
+                                // Route vers le Assessment Service - Tests endpoint (NOUVEAU)
+                                .route("tests-service", r -> r
+                                                .path("/api/tests/**")
+                                                .uri(assessmentServiceUrl))
+
+                                // Route vers le Assessment Service - Bilans (résultats détaillés)
+                                .route("bilans-service", r -> r
+                                                .path("/api/bilans/**")
                                                 .uri(assessmentServiceUrl))
 
                                 // Route vers le AI Service

@@ -30,6 +30,11 @@ public class StudentFeatureDTO {
     private Double errorRateObjective3;
     private Double errorRateObjective4;
     private Double errorRateObjective5;
+    private Double errorRateObjective6;
+    private Double errorRateObjective7;
+    private Double errorRateObjective8;
+    private Double errorRateObjective9;
+    private Double errorRateObjective10;
     
     // Temps moyen par question (en secondes)
     private Double averageTimeSeconds;

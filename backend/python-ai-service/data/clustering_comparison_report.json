@@ -1,0 +1,27 @@
+{
+  "comparison_info": {
+    "timestamp": "2025-10-20T09:57:40.311735",
+    "methods_compared": [
+      "K-Means",
+      "DBSCAN"
+    ],
+    "n_samples": 200
+  },
+  "metrics_comparison": {
+    "kmeans": {
+      "silhouette_score": 0.4359515749004524,
+      "davies_bouldin_score": 0.8141187758862191,
+      "calinski_harabasz_score": 310.20434552036744,
+      "inertia": 771.2176380182193
+    },
+    "dbscan": {
+      "silhouette_score": 0.5783362223096024,
+      "n_clusters": 2,
+      "n_noise_points": 0.0
+    },
+    "ari": 0.6128404669260701,
+    "nmi": 0.7447215534424857,
+    "interpretation": "Cohérence modérée"
+  },
+  "recommendation": "Utiliser K-Means avec validation DBSCAN pour cas particuliers"
+}

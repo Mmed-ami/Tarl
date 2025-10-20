@@ -41,6 +41,21 @@ public interface LearningPathRepository extends JpaRepository<LearningPath, Long
     List<LearningPath> findBySubjectOrderByCreatedAtDesc(String subject);
     
     /**
+     * Récupérer les parcours par matière et niveau
+     */
+    List<LearningPath> findBySubjectAndCurrentLevelOrderByCreatedAtDesc(String subject, String currentLevel);
+    
+    /**
+     * Récupérer les parcours par niveau
+     */
+    List<LearningPath> findByCurrentLevelOrderByCreatedAtDesc(String currentLevel);
+    
+    /**
+     * Récupérer tous les parcours triés par date de création
+     */
+    List<LearningPath> findAllByOrderByCreatedAtDesc();
+    
+    /**
      * Récupérer les parcours d'un utilisateur pour une matière spécifique
      */
     List<LearningPath> findByUserIdAndSubjectOrderByCreatedAtDesc(Long userId, String subject);
@@ -71,5 +86,16 @@ public interface LearningPathRepository extends JpaRepository<LearningPath, Long
      */
     @Query("SELECT lp FROM LearningPath lp WHERE lp.userId = :userId AND lp.progressPercentage < 100")
     List<LearningPath> findIncompletePathsByUserId(@Param("userId") Long userId);
+    
+    /**
+     * Compter le nombre d'étudiants distincts assignés
+     */
+    @Query("SELECT COUNT(DISTINCT lp.studentId) FROM LearningPath lp WHERE lp.studentId IS NOT NULL")
+    long countDistinctByStudentIdIsNotNull();
+    
+    /**
+     * Compter les parcours par statut
+     */
+    long countByStatus(String status);
 }
 

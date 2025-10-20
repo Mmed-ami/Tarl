@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport Élève 919 - Mathématiques CE6</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .action-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #5568d3; transform: translateY(-2px); }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; transform: translateY(-2px); }
+        .btn-secondary { background: #6b7280; color: white; }
+        .btn-secondary:hover { background: #4b5563; transform: translateY(-2px); }
+        
+        #rapport-content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .report-header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            margin-bottom: 30px;
+        }
+        .report-header h1 { color: #667eea; font-size: 2.5em; margin-bottom: 10px; }
+        .report-header .subtitle { color: #666; font-size: 1.2em; }
+        .student-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .student-info h2 { font-size: 2em; margin-bottom: 15px; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .info-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .info-label { font-size: 0.9em; opacity: 0.9; margin-bottom: 5px; }
+        .info-value { font-size: 1.8em; font-weight: 700; }
+        .section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        .section h3 { color: #333; margin-bottom: 20px; font-size: 1.5em; }
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#667eea 0% 43.33%, #e5e7eb 43.33% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        .score-circle::after {
+            content: '43.33%';
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #667eea;
+        }
+        .objective-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .objective-badge {
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .objective-badge.mastered { background: #d1fae5; color: #065f46; border-left: 4px solid #10b981; }
+        .objective-badge.to-improve { background: #fee2e2; color: #991b1b; border-left: 4px solid #ef4444; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { background: #667eea; color: white; padding: 12px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #e5e7eb; }
+        .recommendation-box {
+            background: #dbeafe;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            margin-top: 20px;
+        }
+        .recommendation-box h4 { color: #1e40af; margin-bottom: 10px; }
+        .recommendation-box ul { padding-left: 20px; color: #333; line-height: 1.8; }
+        .chart-container {
+            max-width: 600px;
+            margin: 20px auto;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .action-bar { display: none; }
+            #rapport-content { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="action-bar">
+            <a href="maths_details_ce6.html" class="btn btn-secondary">← Retour à la Liste</a>
+            <button onclick="downloadPDF()" class="btn btn-success">📥 Télécharger PDF</button>
+            <button onclick="window.print()" class="btn btn-primary">🖨️ Imprimer</button>
+        </div>
+
+        <div id="rapport-content">
+            <!-- En-tête du Rapport -->
+            <div class="report-header">
+                <h1>📊 Rapport de Test Individuel</h1>
+                <div class="subtitle">Test de Positionnement Mathématiques CE6</div>
+                <div style="margin-top: 15px; color: #999;">
+                    École Fakih Abdessalam Ezzahraoui | Plateforme TARL<br>
+                    Date du test : 19/10/2025 à 08:07
+                </div>
+            </div>
+
+            <!-- Informations de l'Élève -->
+            <div class="student-info">
+                <h2>👨‍🎓 Élève : السني وائل</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">ID Élève</div>
+                        <div class="info-value">919</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Niveau Actuel</div>
+                        <div class="info-value">CE6</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Matière</div>
+                        <div class="info-value">Mathématiques</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Niveau Recommandé</div>
+                        <div class="info-value">CE5</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Globale -->
+            <div class="section">
+                <h3>📈 Performance Globale</h3>
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: center;">
+                    <div class="score-circle"></div>
+                    <div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div style="background: white; padding: 20px; border-radius: 10px; text-align: center;">
+                                <div style="font-size: 3em; font-weight: 700; color: #667eea;">13</div>
+                                <div style="color: #666; margin-top: 5px;">Bonnes Réponses</div>
+                            </div>
+                            <div style="background: white; padding: 20px; border-radius: 10px; text-align: center;">
+                                <div style="font-size: 3em; font-weight: 700; color: #ef4444;">17</div>
+                                <div style="color: #666; margin-top: 5px;">Erreurs</div>
+                            </div>
+                            <div style="background: white; padding: 20px; border-radius: 10px; text-align: center;">
+                                <div style="font-size: 3em; font-weight: 700; color: #10b981;">30</div>
+                                <div style="color: #666; margin-top: 5px;">Total Questions</div>
+                            </div>
+                            <div style="background: white; padding: 20px; border-radius: 10px; text-align: center;">
+                                <div style="font-size: 3em; font-weight: 700; color: #f59e0b;">43%</div>
+                                <div style="color: #666; margin-top: 5px;">Taux de Réussite</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objectifs Maîtrisés -->
+            <div class="section" style="background: #d1fae5;">
+                <h3 style="color: #065f46;">✅ Objectifs Maîtrisés (4/10)</h3>
+                <div class="objective-list">
+                    <div class="objective-badge mastered">
+                        <strong>CE6-MATH-OBJ-01</strong><br>
+                        Numération et grands nombres
+                    </div>
+                    <div class="objective-badge mastered">
+                        <strong>CE6-MATH-OBJ-02</strong><br>
+                        Addition et soustraction
+                    </div>
+                    <div class="objective-badge mastered">
+                        <strong>CE6-MATH-OBJ-03</strong><br>
+                        Multiplication
+                    </div>
+                    <div class="objective-badge mastered">
+                        <strong>CE6-MATH-OBJ-04</strong><br>
+                        Division
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objectifs à Renforcer -->
+            <div class="section" style="background: #fee2e2;">
+                <h3 style="color: #991b1b;">⚠️ Objectifs à Renforcer (6/10)</h3>
+                <div class="objective-list">
+                    <div class="objective-badge to-improve">
+                        <strong>CE6-MATH-OBJ-05</strong><br>
+                        Fractions
+                    </div>
+                    <div class="objective-badge to-improve">
+                        <strong>CE6-MATH-OBJ-06</strong><br>
+                        Nombres décimaux
+                    </div>
+                    <div class="objective-badge to-improve">
+                        <strong>CE6-MATH-OBJ-07</strong><br>
+                        Mesures et conversions
+                    </div>
+                    <div class="objective-badge to-improve">
+                        <strong>CE6-MATH-OBJ-08</strong><br>
+                        Géométrie
+                    </div>
+                    <div class="objective-badge to-improve">
+                        <strong>CE6-MATH-OBJ-09</strong><br>
+                        Périmètre et aire
+                    </div>
+                    <div class="objective-badge to-improve">
+                        <strong>CE6-MATH-OBJ-10</strong><br>
+                        Résolution de problèmes
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analyse Détaillée -->
+            <div class="section">
+                <h3>🔍 Analyse Détaillée par Domaine</h3>
+                <div class="chart-container">
+                    <canvas id="objectivesChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Comparaison avec la Classe -->
+            <div class="section">
+                <h3>📊 Comparaison avec la Classe</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Indicateur</th>
+                            <th>Élève 919</th>
+                            <th>Moyenne Classe</th>
+                            <th>Écart</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Score Global</strong></td>
+                            <td style="color: #ef4444; font-weight: 700;">43.33%</td>
+                            <td>60.83%</td>
+                            <td style="color: #ef4444;">-17.5%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bonnes Réponses</strong></td>
+                            <td style="color: #ef4444; font-weight: 700;">13</td>
+                            <td>18.3</td>
+                            <td style="color: #ef4444;">-5.3</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Objectifs Maîtrisés</strong></td>
+                            <td style="color: #10b981; font-weight: 700;">4</td>
+                            <td>2.5</td>
+                            <td style="color: #10b981;">+1.5</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Objectifs à Renforcer</strong></td>
+                            <td style="color: #ef4444; font-weight: 700;">6</td>
+                            <td>4.8</td>
+                            <td style="color: #ef4444;">+1.2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recommandations Pédagogiques -->
+            <div class="section">
+                <h3>🎯 Recommandations Pédagogiques Personnalisées</h3>
+                
+                <div class="recommendation-box">
+                    <h4>📚 Parcours Recommandé : CE5 (Renforcement)</h4>
+                    <p style="margin-bottom: 15px;">
+                        Avec un score de 43.33%, cet élève présente des <strong>difficultés importantes</strong> 
+                        et nécessite un <strong>parcours de remédiation ciblé</strong> au niveau CE5.
+                    </p>
+                </div>
+
+                <div class="recommendation-box" style="background: #fee2e2; border-left-color: #ef4444;">
+                    <h4 style="color: #991b1b;">🚨 Priorité 1 : Renforcement Intensif</h4>
+                    <ul>
+                        <li><strong>Fractions (OBJ-05)</strong> : Activités manipulatoires et représentations visuelles</li>
+                        <li><strong>Nombres décimaux (OBJ-06)</strong> : Lien avec les fractions décimales</li>
+                        <li><strong>Mesures (OBJ-07)</strong> : Pratique régulière des conversions</li>
+                    </ul>
+                </div>
+
+                <div class="recommendation-box" style="background: #fef3c7; border-left-color: #f59e0b;">
+                    <h4 style="color: #92400e;">📖 Priorité 2 : Consolidation</h4>
+                    <ul>
+                        <li><strong>Géométrie (OBJ-08)</strong> : Travaux dirigés avec matériel de géométrie</li>
+                        <li><strong>Périmètre et aire (OBJ-09)</strong> : Exercices contextualisés</li>
+                        <li><strong>Problèmes (OBJ-10)</strong> : Méthodologie de résolution pas à pas</li>
+                    </ul>
+                </div>
+
+                <div class="recommendation-box" style="background: #d1fae5; border-left-color: #10b981;">
+                    <h4 style="color: #065f46;">✅ Points Forts à Maintenir</h4>
+                    <ul>
+                        <li><strong>Opérations de base</strong> : Bonne maîtrise de l'addition, soustraction, multiplication et division</li>
+                        <li><strong>Numération</strong> : Compréhension des grands nombres acquise</li>
+                        <li><strong>Engagement</strong> : Test complété avec 30/30 questions répondues</li>
+                    </ul>
+                </div>
+
+                <div class="recommendation-box">
+                    <h4>📅 Plan d'Action</h4>
+                    <ul>
+                        <li><strong>Semaines 1-2 :</strong> Focus sur les fractions et nombres décimaux (2-3 séances/semaine)</li>
+                        <li><strong>Semaines 3-4 :</strong> Mesures et conversions avec exercices pratiques</li>
+                        <li><strong>Semaines 5-6 :</strong> Géométrie et calculs d'aires</li>
+                        <li><strong>Semaines 7-8 :</strong> Résolution de problèmes et consolidation générale</li>
+                        <li><strong>Semaine 9 :</strong> Nouveau test de positionnement pour mesurer la progression</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Pied de Page -->
+            <div style="text-align: center; padding-top: 30px; border-top: 2px solid #e5e7eb; color: #999;">
+                <p>Rapport généré le 19/10/2025 par la Plateforme TARL</p>
+                <p style="margin-top: 10px; font-size: 0.9em;">
+                    École Fakih Abdessalam Ezzahraoui | Méthodologie TARL (Teaching at the Right Level)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Graphique des objectifs
+        const ctx = document.getElementById('objectivesChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Numération', 'Opérations', 'Multiplication', 'Division', 'Fractions', 
+                         'Décimaux', 'Mesures', 'Géométrie', 'Périmètre', 'Problèmes'],
+                datasets: [{
+                    label: 'Maîtrise',
+                    data: [1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+                    backgroundColor: [
+                        '#10b981', '#10b981', '#10b981', '#10b981', '#ef4444',
+                        '#ef4444', '#ef4444', '#ef4444', '#ef4444', '#ef4444'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Maîtrise par Objectif (1 = Maîtrisé, 0 = À Renforcer)',
+                        font: { size: 14, weight: 'bold' }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 1, ticks: { stepSize: 1 } }
+                }
+            }
+        });
+
+        // Fonction de téléchargement PDF
+        function downloadPDF() {
+            const element = document.getElementById('rapport-content');
+            const opt = {
+                margin: 10,
+                filename: 'Rapport_Eleve_919_Maths_CE6.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>
+

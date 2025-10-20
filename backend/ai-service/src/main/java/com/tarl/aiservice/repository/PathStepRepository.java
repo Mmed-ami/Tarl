@@ -61,6 +61,12 @@ public interface PathStepRepository extends JpaRepository<PathStep, Long> {
     Double getAverageScoreByLearningPathId(@Param("learningPathId") Long learningPathId);
     
     /**
+     * Récupérer le score moyen de tous les parcours
+     */
+    @Query("SELECT AVG(ps.score) FROM PathStep ps WHERE ps.status = 'COMPLETED' AND ps.score IS NOT NULL")
+    Double getAverageScoreForAllPaths();
+    
+    /**
      * Supprimer toutes les étapes d'un parcours
      */
     void deleteByLearningPathId(Long learningPathId);

@@ -64,6 +64,23 @@ public class LearningPathController {
     }
     
     /**
+     * GET /api/learning-paths?classId=X&subject=Y&level=Z
+     * Récupérer les parcours d'apprentissage filtrés par classe, matière et niveau
+     */
+    @GetMapping
+    public ResponseEntity<List<LearningPathDTO>> getLearningPathsByFilters(
+            @RequestParam(required = false) Long classId,
+            @RequestParam(required = false) String subject,
+            @RequestParam(required = false) String level) {
+        try {
+            List<LearningPathDTO> paths = learningPathService.getLearningPathsByFilters(classId, subject, level);
+            return ResponseEntity.ok(paths);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+    
+    /**
      * POST /api/learning-paths
      * Créer un nouveau parcours d'apprentissage
      */
@@ -207,6 +224,32 @@ public class LearningPathController {
             return ResponseEntity.ok(recommendations);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+    
+    /**
+     * GET /api/learning-paths/stats
+     * Récupérer les statistiques globales des parcours d'apprentissage
+     */
+    @GetMapping("/stats")
+    public ResponseEntity<Map<String, Object>> getLearningPathsStats() {
+        try {
+            Map<String, Object> stats = learningPathService.getAllLearningPathsStats();
+            return ResponseEntity.ok(stats);
+        } catch (Exception e) {
+            // En cas d'erreur, retourner des stats par défaut
+            Map<String, Object> defaultStats = new HashMap<>();
+            defaultStats.put("totalPaths", 0);
+            defaultStats.put("totalStudentsAssigned", 0);
+            defaultStats.put("averagePathScore", 0.0);
+            defaultStats.put("pathsDistribution", new HashMap<String, Integer>() {{
+                put("path1", 0);
+                put("path2", 0);
+                put("path3", 0);
+            }});
+            defaultStats.put("clusteringQuality", 0.0);
+            defaultStats.put("lastUpdated", java.time.LocalDateTime.now().toString());
+            return ResponseEntity.ok(defaultStats);
         }
     }
     

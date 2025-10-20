@@ -10,11 +10,8 @@ import org.springframework.security.config.web.server.SecurityWebFiltersOrder;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.web.server.SecurityWebFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
-import org.springframework.web.cors.reactive.CorsWebFilter;
-import org.springframework.web.cors.reactive.UrlBasedCorsConfigurationSource;
 
 import java.util.Arrays;
-import java.util.Collections;
 
 /**
  * Configuration de sécurité pour l'API Gateway.
@@ -37,7 +34,7 @@ public class SecurityConfig {
         JwtAuthenticationFilter jwtFilter = new JwtAuthenticationFilter(jwtTokenUtil);
         
         return http
-                .csrf().disable()
+                .csrf(csrf -> csrf.disable())
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .addFilterAt(jwtFilter, SecurityWebFiltersOrder.AUTHENTICATION)
                 .authorizeExchange(exchanges -> exchanges
@@ -59,6 +56,10 @@ public class SecurityConfig {
                         .pathMatchers("/api/test-sessions/**").authenticated()
                         .pathMatchers("/api/student-levels/**").authenticated()
                         .pathMatchers("/api/assessment/**").authenticated()
+                        .pathMatchers("/api/tests/**").authenticated() // Tests de positionnement
+                        .pathMatchers("/api/placement-tests/**").authenticated() // Tests de positionnement (alias)
+                        .pathMatchers("/api/bilans/**").authenticated() // Bilans détaillés
+                        .pathMatchers("/api/results/**").authenticated() // Résultats et statistiques
                         .pathMatchers("/api/ai/**").authenticated()
                         .pathMatchers("/api/learning-paths/**").authenticated() // Parcours d'apprentissage
                         .pathMatchers("/api/content/**").authenticated()
@@ -66,8 +67,17 @@ public class SecurityConfig {
 
                         // Autoriser toutes les autres requêtes par défaut
                         .anyExchange().permitAll())
-                .httpBasic().disable()
-                .formLogin().disable()
+                .exceptionHandling(exceptionHandling -> exceptionHandling
+                        .authenticationEntryPoint((exchange, ex) -> {
+                            // Retourner une réponse JSON au lieu de déclencher l'authentification HTTP Basic
+                            exchange.getResponse().setStatusCode(org.springframework.http.HttpStatus.UNAUTHORIZED);
+                            exchange.getResponse().getHeaders().setContentType(org.springframework.http.MediaType.APPLICATION_JSON);
+                            String errorMessage = "{\"error\":\"Non authentifié\",\"message\":\"Veuillez vous connecter pour accéder à cette ressource\"}";
+                            org.springframework.core.io.buffer.DataBuffer buffer = exchange.getResponse().bufferFactory().wrap(errorMessage.getBytes());
+                            return exchange.getResponse().writeWith(reactor.core.publisher.Mono.just(buffer));
+                        }))
+                .httpBasic(httpBasic -> httpBasic.disable())
+                .formLogin(formLogin -> formLogin.disable())
                 .build();
     }
 

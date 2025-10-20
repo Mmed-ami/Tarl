@@ -6,15 +6,30 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+/**
+ * Repository pour les détails des réponses des étudiants
+ */
 @Repository
 public interface StudentAnswerDetailRepository extends JpaRepository<StudentAnswerDetail, Long> {
     
-    List<StudentAnswerDetail> findByTestIdAndStudentId(Long testId, Long studentId);
+    /**
+     * Trouve toutes les réponses détaillées d'un étudiant pour un test
+     */
+    List<StudentAnswerDetail> findByStudentIdAndTestId(Long studentId, Long testId);
     
+    /**
+     * Trouve toutes les réponses d'un étudiant
+     */
     List<StudentAnswerDetail> findByStudentId(Long studentId);
     
+    /**
+     * Trouve toutes les réponses pour un test
+     */
     List<StudentAnswerDetail> findByTestId(Long testId);
     
-    List<StudentAnswerDetail> findByStudentIdAndTestId(Long studentId, Long testId);
+    /**
+     * Trouve les réponses pour une question spécifique
+     */
+    List<StudentAnswerDetail> findByQuestionId(Long questionId);
 }
 

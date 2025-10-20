@@ -1,0 +1,20 @@
+{
+  "validation_date": "2025-10-20T13:22:14.153317",
+  "method": "5-fold cross-validation + train/test split + stability test",
+  "results_26_features": {
+    "traintest": {
+      "sil_train": 0.4442976089831415,
+      "sil_test": 0.4417365692264503,
+      "db_train": 1.0072647886579684,
+      "db_test": 1.0186223247118242,
+      "sil_diff": 0.002561039756691197,
+      "db_diff": 0.01135753605385581,
+      "stable": true
+    },
+    "kfold": {
+      "mean_sil_train": 0.44382265551871614,
+      "mean_sil_test": 0.4439735772729513,
+      "std_sil_test": 0.0053147023590694314,
+      "mean_db_train": 1.009801298785528,
+      "mean_db_test": 1.0069295901580433,
+      "stable": 

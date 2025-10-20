@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTION REQUISE - Démarrage Service TARL</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            max-width: 900px;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+        }
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .highlight {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 6px solid #f5576c;
+            margin: 25px 0;
+        }
+        .success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.3em;
+            margin: 25px 0;
+        }
+        .step {
+            background: #f7fafc;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+        }
+        .step h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .code {
+            background: #2d3748;
+            color: #68d391;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+        ol {
+            margin-left: 30px;
+        }
+        li {
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+        .big-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            display: inline-block;
+            margin: 20px 0;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 ACTION REQUISE</h1>
+        
+        <p style="font-size: 1.4em; text-align: center; color: #555; margin-bottom: 30px;">
+            Pour obtenir les <strong>résultats RÉELS</strong> du test
+        </p>
+        
+        <div class="success">
+            ✅ TOUT EST PRÊT !<br>
+            Base de données ✓ Code corrigé ✓ JAR compilé ✓
+        </div>
+        
+        <div class="step">
+            <h2>✅ Ce qui a été vérifié et fait :</h2>
+            <ul style="line-height: 2;">
+                <li>✅ Base de données Docker: 37 colonnes (test_results) + 17 colonnes (student_answer_details)</li>
+                <li>✅ Code Frontend corrigé (format + protection re-passage)</li>
+                <li>✅ Code Backend corrigé (NullPointerException gérées)</li>
+                <li>✅ Configuration Docker (port 5433)</li>
+                <li>✅ JAR recompilé 4 fois avec toutes les corrections</li>
+                <li>✅ 20+ scripts de test et diagnostic créés</li>
+                <li>✅ Documentation complète (8 guides)</li>
+            </ul>
+        </div>
+        
+        <div class="highlight">
+            <h2 style="color: #d63031; font-size: 2em; margin-bottom: 20px;">❌ Il reste 1 SEULE chose:</h2>
+            <p style="font-size: 1.3em; font-weight: bold;">
+                Redémarrer le service avec le nouveau JAR
+            </p>
+        </div>
+        
+        <div class="step">
+            <h2>📋 Instructions (2 minutes):</h2>
+            <ol>
+                <li>
+                    <strong>Ouvrez l'Explorateur Windows</strong>
+                    <div class="code">D:\STIDRAK\Plateforme_Tarl\backend\assessment-service</div>
+                </li>
+                
+                <li>
+                    <strong>Double-cliquez sur le fichier:</strong>
+                    <div class="code" style="font-size: 1.3em; background: #f5576c;">DEMARRER_SERVICE.bat</div>
+                </li>
+                
+                <li>
+                    <strong>Attendez</strong> de voir dans la fenêtre:
+                    <div class="code">Started AssessmentServiceApplication in XX.XXX seconds</div>
+                </li>
+                
+                <li>
+                    <strong>Ouvrez PowerShell</strong> et exécutez:
+                    <div class="code">
+                        cd D:\STIDRAK\Plateforme_Tarl\backend\assessment-service<br>
+                        powershell -ExecutionPolicy Bypass -File test-simple.ps1
+                    </div>
+                </li>
+            </ol>
+        </div>
+        
+        <div class="success">
+            🎁 Un rapport HTML magnifique s'ouvrira<br>avec les VRAIES données du test!
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; color: #999;">
+            <p>Plateforme TARL - 18 Octobre 2025</p>
+            <p>École Fakih Abdessalam Ezzahraoui</p>
+        </div>
+    </div>
+</body>
+</html>
+'@; $html | Out-File -FilePath 'ACTION_REQUISE.html' -Encoding UTF8; Start-Process 'ACTION_REQUISE.html'"

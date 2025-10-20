@@ -1,0 +1,77 @@
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║   🔴 MESSAGE IMPORTANT - ACTION REQUISE                       ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+SITUATION ACTUELLE
+─────────────────────────────────────────────────────────────────
+
+✅ Code Java corrigé (NullPointerException gérées)
+✅ Configuration Docker mise à jour (port 5433)
+✅ Base de données migrée (37 colonnes + nouvelle table)
+✅ JAR RECOMPILÉ il y a quelques secondes (11:44:17)
+
+❌ MAIS le service qui TOURNE utilise l'ANCIEN JAR !
+
+
+POURQUOI L'ERREUR 500 PERSISTE?
+─────────────────────────────────────────────────────────────────
+
+Quand vous avez "redémarré l'application", le service assessment-service
+n'a PAS chargé le nouveau JAR compilé à 11:44:17.
+
+Il utilise toujours une version plus ancienne du code qui contient les bugs.
+
+
+🚨 ACTION OBLIGATOIRE MAINTENANT
+─────────────────────────────────────────────────────────────────
+
+Vous DEVEZ:
+
+1. Trouver le terminal où tourne assessment-service
+   (Celui qui affiche des logs Spring Boot)
+
+2. Dans ce terminal, appuyez sur: Ctrl+C
+   (Pour arrêter le service actuel)
+
+3. Dans LE MÊME terminal, tapez:
+   java -jar target\assessment-service-0.0.1-SNAPSHOT.jar
+
+4. Attendez de voir:
+   "Started AssessmentServiceApplication in X.XXX seconds"
+
+5. Revenez me dire: "service redémarré avec le nouveau JAR"
+
+
+COMMENT VÉRIFIER QUE C'EST LE BON SERVICE?
+─────────────────────────────────────────────────────────────────
+
+Dans les logs au démarrage, vous DEVEZ voir:
+
+  spring.datasource.url : jdbc:postgresql://localhost:5433/...
+
+Si vous voyez "5432" c'est la MAUVAISE version!
+Si vous voyez "5433" c'est la BONNE version!
+
+
+APRÈS LE REDÉMARRAGE
+─────────────────────────────────────────────────────────────────
+
+Je lancerai automatiquement:
+  ✓ Test RÉEL avec 30 questions
+  ✓ Soumission au backend
+  ✓ Récupération des résultats RÉELS
+  ✓ Génération rapport HTML avec vraies données
+  ✓ Vérification dans la base de données
+
+Le tout en quelques secondes!
+
+
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║   IL FAUT ABSOLUMENT REDÉMARRER LE SERVICE MAINTENANT         ║
+║   AVEC LE NOUVEAU JAR COMPILÉ À 11:44:17                      ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+

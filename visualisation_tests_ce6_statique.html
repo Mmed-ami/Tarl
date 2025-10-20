@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tests CE6 - Plateforme TARL (Version Statique)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .filter-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .filter-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .test-card[data-subject="Mathématiques"] {
+            border-top: 5px solid #667eea;
+        }
+
+        .test-card[data-subject="Français"] {
+            border-top: 5px solid #f5576c;
+        }
+
+        .test-card[data-subject="Arabe"] {
+            border-top: 5px solid #00f2fe;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f0f0f0;
+        }
+
+        .test-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .test-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+        }
+
+        .test-icon.math {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .test-icon.french {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .test-icon.arabic {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+        }
+
+        .test-title h2 {
+            color: #333;
+            font-size: 1.8em;
+        }
+
+        .test-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .badge.success {
+            background: #10b981;
+        }
+
+        .badge.warning {
+            background: #f59e0b;
+        }
+
+        .badge.danger {
+            background: #ef4444;
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .objective-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .objective-header {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .objective-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+
+        .objective-content {
+            flex: 1;
+        }
+
+        .objective-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .objective-title-ar {
+            color: #667eea;
+            font-size: 1em;
+            margin-bottom: 5px;
+            direction: rtl;
+        }
+
+        .objective-description {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .toggle-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+
+        .questions-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .question-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid transparent;
+        }
+
+        .question-item.facile {
+            border-left-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .question-item.moyenne {
+            border-left-color: #f59e0b;
+            background: #fffbeb;
+        }
+
+        .question-item.difficile {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .difficulty-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .difficulty-badge.facile {
+            background: #10b981;
+            color: white;
+        }
+
+        .difficulty-badge.moyenne {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .difficulty-badge.difficile {
+            background: #ef4444;
+            color: white;
+        }
+
+        .question-text {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        .question-text-ar {
+            color: #667eea;
+            direction: rtl;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+            padding: 10px;
+            background: #f0f9ff;
+            border-radius: 6px;
+        }
+
+        .options-box {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .options-box strong {
+            color: #667eea;
+        }
+
+        .answer-box {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .answer-box strong {
+            font-weight: 700;
+        }
+
+        .explanation-box {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 0.95em;
+        }
+
+        .question-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .collapsed .questions-list {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .objectives-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .test-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Tests de Positionnement CE6</h1>
+            <p>Visualisation des 3 tests (Mathématiques, Français, Arabe) - Cible Expérimentale TARL</p>
+            <div style="margin-top: 15px; padding: 12px; background: #d1fae5; border-radius: 8px; color: #065f46;">
+                ✅ <strong>Version statique</strong> - Données chargées directement depuis la base de données
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>3</h3>
+                <p>Tests CE6</p>
+            </div>
+            <div class="stat-card">
+                <h3>30</h3>
+                <p>Objectifs</p>
+            </div>
+            <div class="stat-card">
+                <h3>90</h3>
+                <p>Questions</p>
+            </div>
+            <div class="stat-card">
+                <h3>132</h3>
+                <p>Étudiants CE6</p>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <strong>Filtrer par matière :</strong>
+            <button class="filter-btn active" onclick="filterSubject('all')">Toutes (90 Q)</button>
+            <button class="filter-btn" onclick="filterSubject('Mathématiques')">🔢 Mathématiques (30 Q)</button>
+            <button class="filter-btn" onclick="filterSubject('Français')">📚 Français (30 Q)</button>
+            <button class="filter-btn" onclick="filterSubject('Arabe')">📖 Arabe (30 Q)</button>
+        </div>
+
+        <div id="testsContainer"></div>
+    </div>
+
+    <script>
+        // Données CE6 chargées directement depuis la base de données
+        const CE6_DATA = [{"id":6,"level":"CE6","subject":"Mathématiques","test_name":"Test de Positionnement Mathématiques CE6","duration_minutes":70,"objectives":[{"objective_id":741,"objective_number":1,"title":"Numération et grands nombres","title_ar":"الأعداد والتعداد","description":"Lire, écrire, comparer les nombres entiers et décimaux. Fractions simples.","code":"CE6-MATH-OBJ-01","questions":[{"id":1789,"question_text":"Écris en chiffres : quatre mille vingt-trois","question_text_ar":"اكتب بالأرقام: أربعة آلاف وثلاثة وعشرون","question_type":"SHORT_ANSWER","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"4023","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"Quatre mille vingt-trois = 4023 (4 milliers, 0 centaine, 2 dizaines, 3 unités)","points":1,"time_limit_seconds":90},{"id":1790,"question_text":"Compare : 3,45 ... 3,5","question_text_ar":"قارن: 3,45 ... 3,5","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"<","option_a":"<","option_b":">","option_c":"=","option_d":null,"explanation":"3,45 < 3,50 car 45 centièmes < 50 centièmes","points":1,"time_limit_seconds":90},{"id":1791,"question_text":"Quelle est la valeur du chiffre 8 dans 52 849 ?","question_text_ar":"ما قيمة الرقم 8 في 52 849؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"800","option_a":"8","option_b":"80","option_c":"800","option_d":"8000","explanation":"Le chiffre 8 est à la position des centaines = 800","points":2,"time_limit_seconds":120}]},{"objective_id":742,"objective_number":2,"title":"Addition et soustraction","title_ar":"الجمع والطرح","description":"Maîtriser l'addition et la soustraction sur grands nombres","code":"CE6-MATH-OBJ-02","questions":[{"id":1792,"question_text":"Calcule : 456 + 278 = ?","question_text_ar":"احسب: 456 + 278 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"734","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"456 + 278 = 734. Additionne colonne par colonne en commençant par les unités","points":1,"time_limit_seconds":90},{"id":1793,"question_text":"Calcule : 1 000 - 347 = ?","question_text_ar":"احسب: 1 000 - 347 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"653","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"1000 - 347 = 653. Attention aux retenues !","points":1,"time_limit_seconds":90},{"id":1794,"question_text":"Calcule : 5 487 + 3 926 = ?","question_text_ar":"احسب: 5 487 + 3 926 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"9413","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"5487 + 3926 = 9413. Pense aux retenues !","points":2,"time_limit_seconds":120}]},{"objective_id":743,"objective_number":3,"title":"Multiplication","title_ar":"الضرب","description":"Multiplication de nombres entiers et décimaux","code":"CE6-MATH-OBJ-03","questions":[{"id":1795,"question_text":"Calcule : 67 × 5 = ?","question_text_ar":"احسب: 67 × 5 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"335","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"67 × 5 = (60 × 5) + (7 × 5) = 300 + 35 = 335","points":1,"time_limit_seconds":90},{"id":1796,"question_text":"Calcule : 48 × 12 = ?","question_text_ar":"احسب: 48 × 12 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"576","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"48 × 12 = (48 × 10) + (48 × 2) = 480 + 96 = 576","points":1,"time_limit_seconds":120},{"id":1797,"question_text":"Calcule : 125 × 24 = ?","question_text_ar":"احسب: 125 × 24 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"3000","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"125 × 24 = 125 × 8 × 3 = 1000 × 3 = 3000","points":2,"time_limit_seconds":150}]},{"objective_id":744,"objective_number":4,"title":"Division","title_ar":"القسمة","description":"Division euclidienne et division décimale","code":"CE6-MATH-OBJ-04","questions":[{"id":1798,"question_text":"Calcule : 144 ÷ 12 = ?","question_text_ar":"احسب: 144 ÷ 12 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"12","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"144 ÷ 12 = 12, car 12 × 12 = 144","points":1,"time_limit_seconds":90},{"id":1799,"question_text":"Calcule : 256 ÷ 8 = ?","question_text_ar":"احسب: 256 ÷ 8 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"32","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"256 ÷ 8 = 32","points":1,"time_limit_seconds":120},{"id":1800,"question_text":"Calcule : 975 ÷ 25 = ?","question_text_ar":"احسب: 975 ÷ 25 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"39","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"975 ÷ 25 = 39, car 25 × 39 = 975","points":2,"time_limit_seconds":150}]},{"objective_id":745,"objective_number":5,"title":"Fractions","title_ar":"الكسور","description":"Comprendre et manipuler les fractions simples","code":"CE6-MATH-OBJ-05","questions":[{"id":1801,"question_text":"Quelle fraction représente 3 parts sur 8 ?","question_text_ar":"أي كسر يمثل 3 أجزاء من 8؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"3/8","option_a":"3/8","option_b":"8/3","option_c":"3/5","option_d":"5/8","explanation":"3 parts sur 8 = 3/8 (numérateur = parties prises, dénominateur = total)","points":1,"time_limit_seconds":90},{"id":1802,"question_text":"Simplifie la fraction 12/16","question_text_ar":"بسط الكسر 12/16","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"3/4","option_a":"3/4","option_b":"6/8","option_c":"2/3","option_d":"4/5","explanation":"12/16 = (12÷4)/(16÷4) = 3/4","points":1,"time_limit_seconds":120},{"id":1803,"question_text":"Calcule : 1/4 + 1/2 = ? (Aide : mets au même dénominateur)","question_text_ar":"احسب: 1/4 + 1/2 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"3/4","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"1/4 + 1/2 = 1/4 + 2/4 = 3/4","points":2,"time_limit_seconds":150}]},{"objective_id":746,"objective_number":6,"title":"Nombres décimaux","title_ar":"الأعداد العشرية","description":"Opérations sur les nombres décimaux","code":"CE6-MATH-OBJ-06","questions":[{"id":1804,"question_text":"Calcule : 12,5 + 3,75 = ?","question_text_ar":"احسب: 12,5 + 3,75 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"16.25","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"12,5 + 3,75 = 12,50 + 3,75 = 16,25. Aligne les virgules !","points":1,"time_limit_seconds":90},{"id":1805,"question_text":"Calcule : 8,6 - 3,25 = ?","question_text_ar":"احسب: 8,6 - 3,25 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"5.35","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"8,60 - 3,25 = 5,35","points":1,"time_limit_seconds":120},{"id":1806,"question_text":"Calcule : 4,5 × 2 = ?","question_text_ar":"احسب: 4,5 × 2 = ؟","question_type":"SHORT_ANSWER","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"9","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"4,5 × 2 = 9. On multiplie normalement puis place la virgule","points":2,"time_limit_seconds":150}]},{"objective_id":747,"objective_number":7,"title":"Mesures et conversions","title_ar":"القياسات والتحويلات","description":"Conversions d'unités (longueur, masse, capacité)","code":"CE6-MATH-OBJ-07","questions":[{"id":1807,"question_text":"Convertis : 2,5 m = ? cm","question_text_ar":"حول: 2,5 م = ؟ سم","question_type":"SHORT_ANSWER","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"250","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"2,5 m = 2,5 × 100 = 250 cm (1 m = 100 cm)","points":1,"time_limit_seconds":90},{"id":1808,"question_text":"Convertis : 3 kg 250 g = ? g","question_text_ar":"حول: 3 كلغ و 250 غ = ؟ غ","question_type":"SHORT_ANSWER","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"3250","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"3 kg 250 g = (3 × 1000) + 250 = 3250 g","points":1,"time_limit_seconds":120},{"id":1809,"question_text":"Convertis : 5,2 litres = ? centilitres","question_text_ar":"حول: 5,2 لتر = ؟ سنتلتر","question_type":"SHORT_ANSWER","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"520","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"5,2 L = 5,2 × 100 = 520 cL (1 L = 100 cL)","points":2,"time_limit_seconds":150}]},{"objective_id":748,"objective_number":8,"title":"Géométrie","title_ar":"الهندسة","description":"Figures planes, solides, angles et propriétés","code":"CE6-MATH-OBJ-08","questions":[{"id":1810,"question_text":"Combien de côtés a un hexagone ?","question_text_ar":"كم عدد أضلاع الشكل السداسي؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"6","option_a":"4","option_b":"5","option_c":"6","option_d":"8","explanation":"Un hexagone a 6 côtés (hexa = six en grec)","points":1,"time_limit_seconds":60},{"id":1811,"question_text":"Un angle droit mesure combien de degrés ?","question_text_ar":"كم درجة تقيس الزاوية القائمة؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"90","option_a":"45","option_b":"60","option_c":"90","option_d":"180","explanation":"Un angle droit = 90° (quart de tour)","points":1,"time_limit_seconds":90},{"id":1812,"question_text":"Combien d'axes de symétrie a un carré ?","question_text_ar":"كم محور تماثل للمربع؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"4","option_a":"2","option_b":"3","option_c":"4","option_d":"8","explanation":"Un carré a 4 axes de symétrie (2 diagonales + 2 médianes)","points":2,"time_limit_seconds":120}]},{"objective_id":749,"objective_number":9,"title":"Périmètre et aire","title_ar":"المحيط والمساحة","description":"Calcul de périmètres et d'aires","code":"CE6-MATH-OBJ-09","questions":[{"id":1813,"question_text":"Calcule le périmètre d'un rectangle de longueur 8 cm et largeur 5 cm","question_text_ar":"احسب محيط مستطيل طوله 8 سم وعرضه 5 سم","question_type":"SHORT_ANSWER","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"26","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"Périmètre = 2 × (L + l) = 2 × (8 + 5) = 2 × 13 = 26 cm","points":1,"time_limit_seconds":90},{"id":1814,"question_text":"Calcule l'aire d'un rectangle de longueur 12 cm et largeur 8 cm","question_text_ar":"احسب مساحة مستطيل طوله 12 سم وعرضه 8 سم","question_type":"SHORT_ANSWER","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"96","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"Aire = L × l = 12 × 8 = 96 cm²","points":1,"time_limit_seconds":120},{"id":1815,"question_text":"Quel est le périmètre d'un carré de côté 7 cm ?","question_text_ar":"ما محيط مربع طول ضلعه 7 سم؟","question_type":"SHORT_ANSWER","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"28","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"Périmètre carré = 4 × côté = 4 × 7 = 28 cm","points":2,"time_limit_seconds":120}]},{"objective_id":750,"objective_number":10,"title":"Résolution de problèmes","title_ar":"حل المسائل","description":"Problèmes contextualisés multi-étapes","code":"CE6-MATH-OBJ-10","questions":[{"id":1816,"question_text":"Un bus transporte 42 élèves. Chaque rangée contient 6 élèves. Combien de rangées ?","question_text_ar":"تنقل حافلة 42 تلميذا. كل صف يحتوي على 6 تلاميذ. كم صف؟","question_type":"SHORT_ANSWER","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"7","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"Nombre de rangées = 42 ÷ 6 = 7 rangées","points":1,"time_limit_seconds":120},{"id":1817,"question_text":"Si 3 cahiers coûtent 15 dirhams, combien coûtent 5 cahiers ?","question_text_ar":"إذا كانت 3 دفاتر تكلف 15 درهما، فكم تكلف 5 دفاتر؟","question_type":"SHORT_ANSWER","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"25","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"Prix 1 cahier = 15 ÷ 3 = 5 DH. Prix 5 cahiers = 5 × 5 = 25 DH","points":2,"time_limit_seconds":150},{"id":1818,"question_text":"Fatima a 120 dirhams. Elle achète un livre à 35 DH et un stylo à 8 DH. Combien reste-t-il ?","question_text_ar":"لدى فاطمة 120 درهما. اشترت كتابا بـ 35 درهما وقلما بـ 8 دراهم. كم يتبقى؟","question_type":"SHORT_ANSWER","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"77","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"Total achats = 35 + 8 = 43 DH. Reste = 120 - 43 = 77 DH","points":2,"time_limit_seconds":150}]}]},{"id":12,"level":"CE6","subject":"Français","test_name":"Test de Positionnement Français CE6","duration_minutes":70,"objectives":[{"objective_id":731,"objective_number":1,"title":"Lecture et compréhension","title_ar":"","description":"Lire et comprendre des textes variés","code":"CE6-FRAN-OBJ-01","questions":[{"id":1759,"question_text":"Quelle est la nature du mot souligné : Le chat NOIR dort","question_text_ar":"ما طبيعة الكلمة المسطرة","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"adjectif","option_a":"nom","option_b":"verbe","option_c":"adjectif","option_d":"adverbe","explanation":"NOIR qualifie le nom \"chat\", c'est un adjectif qualificatif","points":1,"time_limit_seconds":90},{"id":1760,"question_text":"Quel est le contraire de \"monter\" ?","question_text_ar":"ما عكس كلمة \"monter\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"descendre","option_a":"grimper","option_b":"descendre","option_c":"avancer","option_d":"reculer","explanation":"Le contraire de monter est descendre","points":1,"time_limit_seconds":90},{"id":1761,"question_text":"Quel est le synonyme de \"content\" ?","question_text_ar":"ما مرادف كلمة \"content\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"joyeux","option_a":"triste","option_b":"fâché","option_c":"joyeux","option_d":"calme","explanation":"Content = joyeux (synonyme)","points":2,"time_limit_seconds":120}]},{"objective_id":732,"objective_number":2,"title":"Grammaire - Nature des mots","title_ar":"","description":"Reconnaître la nature des mots (nom, verbe, adjectif...)","code":"CE6-FRAN-OBJ-02","questions":[{"id":1762,"question_text":"Dans \"Elle chante bien\", quel est le verbe ?","question_text_ar":"في \"Elle chante bien\"، ما الفعل؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"chante","option_a":"Elle","option_b":"chante","option_c":"bien","option_d":null,"explanation":"\"chante\" est le verbe (action)","points":1,"time_limit_seconds":90},{"id":1763,"question_text":"Quel est le déterminant dans : \"Un enfant joue\" ?","question_text_ar":"ما المحدد في: \"Un enfant joue\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"Un","option_a":"Un","option_b":"enfant","option_c":"joue","option_d":null,"explanation":"\"Un\" est un déterminant (article indéfini)","points":1,"time_limit_seconds":90},{"id":1764,"question_text":"Quelle est la nature de \"rapidement\" dans : \"Il court rapidement\" ?","question_text_ar":"ما طبيعة \"rapidement\" في: \"Il court rapidement\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"adverbe","option_a":"nom","option_b":"verbe","option_c":"adjectif","option_d":"adverbe","explanation":"\"rapidement\" modifie le verbe \"court\", c'est un adverbe","points":2,"time_limit_seconds":120}]},{"objective_id":733,"objective_number":3,"title":"Grammaire - Fonction des mots","title_ar":"","description":"Identifier la fonction des mots dans la phrase","code":"CE6-FRAN-OBJ-03","questions":[{"id":1765,"question_text":"Quel est le sujet dans : \"Le chien aboie\" ?","question_text_ar":"ما الفاعل في: \"Le chien aboie\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"Le chien","option_a":"Le chien","option_b":"aboie","option_c":"Le","option_d":null,"explanation":"\"Le chien\" fait l'action, c'est le sujet","points":1,"time_limit_seconds":90},{"id":1766,"question_text":"Quel est le COD dans : \"Paul mange une pomme\" ?","question_text_ar":"ما المفعول به المباشر في: \"Paul mange une pomme\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"une pomme","option_a":"Paul","option_b":"mange","option_c":"une pomme","option_d":null,"explanation":"\"une pomme\" = COD (Paul mange quoi ? → une pomme)","points":1,"time_limit_seconds":120},{"id":1767,"question_text":"Quelle est la fonction de \"à sa mère\" dans : \"Il parle à sa mère\" ?","question_text_ar":"ما وظيفة \"à sa mère\" في: \"Il parle à sa mère\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"COI","option_a":"COD","option_b":"COI","option_c":"sujet","option_d":"attribut","explanation":"\"à sa mère\" = COI (parler À quelqu'un)","points":2,"time_limit_seconds":120}]},{"objective_id":734,"objective_number":4,"title":"Conjugaison","title_ar":"","description":"Conjuguer aux temps usuels","code":"CE6-FRAN-OBJ-04","questions":[{"id":1768,"question_text":"Conjugue au présent : Je (finir) mon travail","question_text_ar":"صرف في الحاضر: Je (finir) mon travail","question_type":"SHORT_ANSWER","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"finis","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"finir → je finis (présent, 2e groupe)","points":1,"time_limit_seconds":90},{"id":1769,"question_text":"Conjugue au futur : Tu (aller) à l'école","question_text_ar":"صرف في المستقبل: Tu (aller) à l'école","question_type":"SHORT_ANSWER","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"iras","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"aller → tu iras (futur)","points":1,"time_limit_seconds":120},{"id":1770,"question_text":"Conjugue au passé composé : Il (finir) son travail","question_text_ar":"صرف في الماضي المركب: Il (finir) son travail","question_type":"SHORT_ANSWER","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"a fini","option_a":null,"option_b":null,"option_c":null,"option_d":null,"explanation":"finir → il a fini (passé composé = auxiliaire avoir + participe passé)","points":2,"time_limit_seconds":120}]},{"objective_id":735,"objective_number":5,"title":"Orthographe lexicale","title_ar":"","description":"Écrire correctement les mots","code":"CE6-FRAN-OBJ-05","questions":[{"id":1771,"question_text":"Comment s'écrit le nombre 20 en lettres ?","question_text_ar":"كيف يكتب العدد 20 بالحروف؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"vingt","option_a":"vint","option_b":"vain","option_c":"vingt","option_d":"vaingt","explanation":"20 = vingt","points":1,"time_limit_seconds":60},{"id":1772,"question_text":"Quel est le pluriel de \"journal\" ?","question_text_ar":"ما جمع كلمة \"journal\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"journaux","option_a":"journals","option_b":"journaus","option_c":"journaux","option_d":"journals","explanation":"journal → journaux (-al → -aux)","points":1,"time_limit_seconds":90},{"id":1773,"question_text":"Quel est le féminin de \"directeur\" ?","question_text_ar":"ما مؤنث كلمة \"directeur\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"directrice","option_a":"directeure","option_b":"directrice","option_c":"directeuse","option_d":"directeure","explanation":"directeur → directrice (-eur → -rice)","points":2,"time_limit_seconds":90}]},{"objective_id":736,"objective_number":6,"title":"Orthographe grammaticale","title_ar":"","description":"Maîtriser les accords","code":"CE6-FRAN-OBJ-06","questions":[{"id":1774,"question_text":"Complète : Les filles sont (content)","question_text_ar":"أكمل: Les filles sont (content)","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"contentes","option_a":"content","option_b":"contents","option_c":"contente","option_d":"contentes","explanation":"\"filles\" = féminin pluriel → contentes","points":1,"time_limit_seconds":90},{"id":1775,"question_text":"Complète : Ils (manger) une pomme","question_text_ar":"أكمل: Ils (manger) une pomme","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"mangent","option_a":"mange","option_b":"manges","option_c":"mangent","option_d":"mangeons","explanation":"\"Ils\" = 3e personne pluriel → mangent","points":1,"time_limit_seconds":90},{"id":1776,"question_text":"Complète : Les voitures que j'ai (voir) sont belles","question_text_ar":"أكمل: Les voitures que j'ai (voir) sont belles","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"vues","option_a":"vu","option_b":"vue","option_c":"vus","option_d":"vues","explanation":"COD \"que\" (= les voitures) placé avant → accord : vues","points":2,"time_limit_seconds":120}]},{"objective_id":737,"objective_number":7,"title":"Vocabulaire","title_ar":"","description":"Enrichir et utiliser son vocabulaire","code":"CE6-FRAN-OBJ-07","questions":[{"id":1777,"question_text":"Que signifie le préfixe \"dé-\" dans \"défaire\" ?","question_text_ar":"ماذا يعني البادئة \"dé-\" في \"défaire\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"contraire","option_a":"avec","option_b":"avant","option_c":"contraire","option_d":"après","explanation":"\"dé-\" exprime l'action contraire (défaire ≠ faire)","points":1,"time_limit_seconds":90},{"id":1778,"question_text":"Quel est le sens de \"bibliothèque\" ?","question_text_ar":"ما معنى \"bibliothèque\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"lieu de livres","option_a":"magasin","option_b":"lieu de livres","option_c":"école","option_d":"musée","explanation":"biblio (livre) + thèque (lieu) = lieu où on garde des livres","points":1,"time_limit_seconds":90},{"id":1779,"question_text":"Quel mot appartient au champ lexical de la mer ?","question_text_ar":"أي كلمة تنتمي للحقل المعجمي للبحر؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"vague","option_a":"montagne","option_b":"forêt","option_c":"vague","option_d":"plaine","explanation":"\"vague\" fait partie du champ lexical de la mer","points":2,"time_limit_seconds":120}]},{"objective_id":738,"objective_number":8,"title":"Expression écrite","title_ar":"","description":"Construire des phrases correctes","code":"CE6-FRAN-OBJ-08","questions":[{"id":1780,"question_text":"Quelle phrase est correctement ponctuée ?","question_text_ar":"أي جملة مرقمة بشكل صحيح؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"Bonjour, comment vas-tu ?","option_a":"Bonjour comment vas-tu","option_b":"Bonjour, comment vas-tu ?","option_c":"Bonjour comment, vas-tu ?","option_d":null,"explanation":"Virgule après \"Bonjour\" et ? à la fin de la question","points":1,"time_limit_seconds":90},{"id":1781,"question_text":"Quelle phrase exprime un ordre ?","question_text_ar":"أي جملة تعبر عن أمر؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"Range ta chambre !","option_a":"Il fait beau.","option_b":"Quel temps fait-il ?","option_c":"Range ta chambre !","option_d":"J'aime lire.","explanation":"Phrase impérative = ordre : \"Range ta chambre !\"","points":1,"time_limit_seconds":90},{"id":1782,"question_text":"Quelle phrase contient une métaphore ?","question_text_ar":"أي جملة تحتوي على استعارة؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"Cet homme est un lion.","option_a":"Il court vite.","option_b":"Elle chante bien.","option_c":"Cet homme est un lion.","option_d":"Le ciel est bleu.","explanation":"\"Cet homme est un lion\" = métaphore (comparaison sans \"comme\")","points":2,"time_limit_seconds":120}]},{"objective_id":739,"objective_number":9,"title":"Analyse littéraire","title_ar":"","description":"Comprendre les genres littéraires","code":"CE6-FRAN-OBJ-09","questions":[{"id":1783,"question_text":"Quel est le genre du texte \"Il était une fois...\" ?","question_text_ar":"ما نوع النص \"Il était une fois...\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"conte","option_a":"poésie","option_b":"théâtre","option_c":"conte","option_d":"article","explanation":"\"Il était une fois\" est la formule d'ouverture d'un conte","points":1,"time_limit_seconds":90},{"id":1784,"question_text":"Dans une histoire, le personnage principal s'appelle :","question_text_ar":"في قصة، الشخصية الرئيسية تسمى:","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"le héros","option_a":"le narrateur","option_b":"l'auteur","option_c":"le héros","option_d":"le lecteur","explanation":"Le personnage principal = le héros ou l'héroïne","points":1,"time_limit_seconds":90},{"id":1785,"question_text":"Quelle est la morale d'une fable ?","question_text_ar":"ما الحكمة من حكاية؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"la leçon à tirer","option_a":"le début","option_b":"le titre","option_c":"la leçon à tirer","option_d":"les personnages","explanation":"La morale = la leçon, l'enseignement que l'on tire de l'histoire","points":2,"time_limit_seconds":120}]},{"objective_id":740,"objective_number":10,"title":"Poésie et figures de style","title_ar":"","description":"Reconnaître les procédés poétiques","code":"CE6-FRAN-OBJ-10","questions":[{"id":1786,"question_text":"Combien de vers y a-t-il dans un quatrain ?","question_text_ar":"كم بيتا في الرباعية؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"4","option_a":"2","option_b":"3","option_c":"4","option_d":"6","explanation":"Un quatrain = 4 vers (quatr- = quatre)","points":1,"time_limit_seconds":60},{"id":1787,"question_text":"Quelle figure de style dans : \"La mer chante\" ?","question_text_ar":"أي بديع في: \"La mer chante\"؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"personnification","option_a":"comparaison","option_b":"métaphore","option_c":"personnification","option_d":"hyperbole","explanation":"Donner des caractéristiques humaines à la mer = personnification","points":1,"time_limit_seconds":120},{"id":1788,"question_text":"Qu'est-ce qu'une rime ?","question_text_ar":"ما القافية؟","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"répétition de sons","option_a":"un vers","option_b":"un mot","option_c":"répétition de sons","option_d":"une strophe","explanation":"La rime = répétition de sons en fin de vers","points":2,"time_limit_seconds":120}]}]},{"id":18,"level":"CE6","subject":"Arabe","test_name":"Test de Positionnement Arabe CE6","duration_minutes":70,"objectives":[{"objective_id":721,"objective_number":1,"title":"القراءة والنطق الصحيح","title_ar":"","description":"قراءة الكلمات والجمل بشكل صحيح","code":"CE6-ARAB-OBJ-01","questions":[{"id":1729,"question_text":"ما حركة الحرف الأول في كلمة \"كِتَاب\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"كسرة","option_a":"فتحة","option_b":"ضمة","option_c":"كسرة","option_d":"سكون","explanation":"كِتاب - الكاف مكسورة","points":1,"time_limit_seconds":90},{"id":1730,"question_text":"كم حرفا في كلمة \"مَدْرَسَة\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"5","option_a":"4","option_b":"5","option_c":"6","option_d":"7","explanation":"مدرسة: م-د-ر-س-ة = 5 حروف","points":1,"time_limit_seconds":90},{"id":1731,"question_text":"كيف تُقرأ كلمة \"الْمُعَلِّمُ\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"المُعَلِّمُ","option_a":"المَعَلِّمُ","option_b":"المُعَلِّمُ","option_c":"المُعْلِمُ","option_d":"المُعَلِّمِ","explanation":"الْمُعَلِّمُ - الميم الأولى مضمومة والثانية مشددة","points":2,"time_limit_seconds":120}]},{"objective_id":722,"objective_number":2,"title":"الفهم والاستيعاب","title_ar":"","description":"فهم معنى النص وتحديد الأفكار","code":"CE6-ARAB-OBJ-02","questions":[{"id":1732,"question_text":"ما معنى كلمة \"جَمِيل\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"beau","option_a":"laid","option_b":"beau","option_c":"grand","option_d":"petit","explanation":"جميل = beau, belle","points":1,"time_limit_seconds":60},{"id":1733,"question_text":"ما عكس كلمة \"كَبِير\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"صَغِير","option_a":"جَمِيل","option_b":"قَبِيح","option_c":"صَغِير","option_d":"طَوِيل","explanation":"كبير (grand) ≠ صغير (petit)","points":1,"time_limit_seconds":90},{"id":1734,"question_text":"اقرأ: \"ذَهَبَ أَحْمَدُ إِلَى المَدْرَسَةِ\". أَيْنَ ذَهَبَ أَحْمَدُ ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"المَدْرَسَة","option_a":"البَيْت","option_b":"السُّوق","option_c":"المَدْرَسَة","option_d":"الحَدِيقَة","explanation":"ذهب أحمد إلى المدرسة","points":2,"time_limit_seconds":120}]},{"objective_id":723,"objective_number":3,"title":"النحو والإعراب","title_ar":"","description":"التعرف على أنواع الكلمات والإعراب","code":"CE6-ARAB-OBJ-03","questions":[{"id":1735,"question_text":"ما نوع كلمة \"مُحَمَّد\" في جملة \"مُحَمَّدٌ تِلْمِيذٌ\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"مُبْتَدَأ","option_a":"فِعْل","option_b":"حَرْف","option_c":"مُبْتَدَأ","option_d":"خَبَر","explanation":"محمد = المبتدأ (sujet nominal)","points":1,"time_limit_seconds":90},{"id":1736,"question_text":"ما الفاعل في جملة \"كَتَبَ الوَلَدُ الدَّرْسَ\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"الوَلَدُ","option_a":"كَتَبَ","option_b":"الوَلَدُ","option_c":"الدَّرْسَ","option_d":null,"explanation":"الولد = الفاعل (qui a fait l'action)","points":1,"time_limit_seconds":120},{"id":1737,"question_text":"ما المفعول به في \"أَكَلَ أَحْمَدُ التُّفَّاحَةَ\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"التُّفَّاحَةَ","option_a":"أَكَلَ","option_b":"أَحْمَدُ","option_c":"التُّفَّاحَةَ","option_d":null,"explanation":"التفاحة = المفعول به (COD)","points":2,"time_limit_seconds":120}]},{"objective_id":724,"objective_number":4,"title":"الصرف والتحويل","title_ar":"","description":"تصريف الأفعال والضمائر","code":"CE6-ARAB-OBJ-04","questions":[{"id":1738,"question_text":"صرّف الفعل \"كَتَبَ\" مع الضمير \"هُوَ\" في الماضي","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"كَتَبَ","option_a":"يَكْتُبُ","option_b":"كَتَبَ","option_c":"كَتَبْتُ","option_d":"كَتَبْنَا","explanation":"هو كَتَبَ (il a écrit)","points":1,"time_limit_seconds":90},{"id":1739,"question_text":"صرّف الفعل \"قَرَأَ\" مع الضمير \"أَنَا\" في الماضي","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"قَرَأْتُ","option_a":"قَرَأَ","option_b":"أَقْرَأُ","option_c":"قَرَأْتُ","option_d":"قَرَأْنَا","explanation":"أنا قرأتُ (j'ai lu)","points":1,"time_limit_seconds":120},{"id":1740,"question_text":"صرّف الفعل \"ذَهَبَ\" مع الضمير \"هُمْ\" في المضارع","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"يَذْهَبُونَ","option_a":"ذَهَبُوا","option_b":"يَذْهَبُ","option_c":"يَذْهَبُونَ","option_d":"ذَهَبْتُ","explanation":"هم يذهبون (ils vont)","points":2,"time_limit_seconds":120}]},{"objective_id":725,"objective_number":5,"title":"المفردات","title_ar":"","description":"معرفة معاني الكلمات والجمع والمؤنث","code":"CE6-ARAB-OBJ-05","questions":[{"id":1741,"question_text":"ما معنى كلمة \"مَاء\" باللغة الفرنسية ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"eau","option_a":"air","option_b":"terre","option_c":"eau","option_d":"feu","explanation":"ماء = eau","points":1,"time_limit_seconds":60},{"id":1742,"question_text":"ما جمع كلمة \"كِتَاب\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"كُتُب","option_a":"كِتَابَان","option_b":"كُتُب","option_c":"كَتَبَ","option_d":"كِتَابَات","explanation":"كتاب → كتب (pluriel irrégulier)","points":1,"time_limit_seconds":90},{"id":1743,"question_text":"ما مؤنث كلمة \"مُعَلِّم\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"مُعَلِّمَة","option_a":"مُعَلِّم","option_b":"مُعَلِّمَة","option_c":"مُعَلِّمُون","option_d":"مُعَلِّمِين","explanation":"معلم → معلمة (ajout du ة pour le féminin)","points":2,"time_limit_seconds":90}]},{"objective_id":726,"objective_number":6,"title":"الإملاء والكتابة","title_ar":"","description":"كتابة الكلمات بشكل صحيح والهمزة","code":"CE6-ARAB-OBJ-06","questions":[{"id":1744,"question_text":"كيف تُكتب الهمزة في كلمة \"سَأَلَ\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"على السطر","option_a":"على الألف","option_b":"على السطر","option_c":"على الواو","option_d":"على الياء","explanation":"سأل - الهمزة على السطر","points":1,"time_limit_seconds":90},{"id":1745,"question_text":"أي كلمة مكتوبة بشكل صحيح ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"قَرَأَ","option_a":"قَرَا","option_b":"قَرَء","option_c":"قَرَأَ","option_d":"قَرَعَ","explanation":"قرأ (il a lu) - avec همزة على الألف","points":1,"time_limit_seconds":90},{"id":1746,"question_text":"كيف تُكتب الهمزة في كلمة \"مَسْؤُول\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"على الواو","option_a":"على الألف","option_b":"على الياء","option_c":"على الواو","option_d":"على السطر","explanation":"مسؤول - الهمزة على الواو","points":2,"time_limit_seconds":120}]},{"objective_id":727,"objective_number":7,"title":"التعبير الكتابي","title_ar":"","description":"بناء جمل وتنظيم الأفكار","code":"CE6-ARAB-OBJ-07","questions":[{"id":1747,"question_text":"ما علامة الترقيم في نهاية الجملة الخبرية ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"نقطة (.)","option_a":"فاصلة (،)","option_b":"نقطة (.)","option_c":"علامة استفهام (؟)","option_d":"علامة تعجب (!)","explanation":"الجملة الخبرية تنتهي بنقطة","points":1,"time_limit_seconds":60},{"id":1748,"question_text":"ما نوع الجملة \"اذْهَبْ إِلَى المَدْرَسَةِ\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"جملة أمر","option_a":"جملة خبرية","option_b":"جملة استفهامية","option_c":"جملة أمر","option_d":"جملة تعجبية","explanation":"اذهب = فعل أمر → جملة أمر (phrase impérative)","points":1,"time_limit_seconds":90},{"id":1749,"question_text":"أي جملة تحتوي على تشبيه ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"مُحَمَّدٌ كَالأَسَدِ","option_a":"مُحَمَّدٌ تِلْمِيذٌ","option_b":"الشَّمْسُ مُشْرِقَةٌ","option_c":"مُحَمَّدٌ كَالأَسَدِ","option_d":"السَّمَاءُ زَرْقَاءُ","explanation":"محمد كالأسد (comme un lion) = تشبيه (comparaison)","points":2,"time_limit_seconds":120}]},{"objective_id":728,"objective_number":8,"title":"الشعر والبلاغة","title_ar":"","description":"فهم الأبيات الشعرية والصور البلاغية","code":"CE6-ARAB-OBJ-08","questions":[{"id":1750,"question_text":"ما اسم الجملة الشعرية ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"بَيْت","option_a":"جُملة","option_b":"بَيْت","option_c":"كَلِمَة","option_d":"فِقْرَة","explanation":"الجملة الشعرية = البيت","points":1,"time_limit_seconds":60},{"id":1751,"question_text":"ما اسم نهاية البيت الشعري ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"قَافِيَة","option_a":"بَدَايَة","option_b":"وَسَط","option_c":"قَافِيَة","option_d":"عَجُز","explanation":"نهاية البيت = القافية (la rime)","points":1,"time_limit_seconds":90},{"id":1752,"question_text":"كم بيتا في الرباعية ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"4","option_a":"2","option_b":"3","option_c":"4","option_d":"6","explanation":"الرباعية = 4 أبيات","points":2,"time_limit_seconds":90}]},{"objective_id":729,"objective_number":9,"title":"النصوص الدينية","title_ar":"","description":"فهم النصوص الدينية البسيطة","code":"CE6-ARAB-OBJ-09","questions":[{"id":1753,"question_text":"كم عدد سور القرآن الكريم ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"114","option_a":"100","option_b":"110","option_c":"114","option_d":"120","explanation":"القرآن الكريم يحتوي على 114 سورة","points":1,"time_limit_seconds":60},{"id":1754,"question_text":"ما اسم أقصر سورة في القرآن ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"الكَوْثَر","option_a":"الفاتحة","option_b":"الإخلاص","option_c":"الكَوْثَر","option_d":"الناس","explanation":"أقصر سورة = الكوثر (3 آيات)","points":1,"time_limit_seconds":90},{"id":1755,"question_text":"ما معنى \"بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"Au nom d'Allah","option_a":"Louange à Allah","option_b":"Allah est Grand","option_c":"Au nom d'Allah","option_d":"Il n'y a qu'Allah","explanation":"بسم الله = Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux","points":2,"time_limit_seconds":120}]},{"objective_id":730,"objective_number":10,"title":"الثقافة العربية","title_ar":"","description":"معرفة أساسيات الثقافة العربية والمغربية","code":"CE6-ARAB-OBJ-10","questions":[{"id":1756,"question_text":"ما عاصمة المغرب ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"FACILE","difficulty_order":1,"correct_answer":"الرِّبَاط","option_a":"الدَّارُ البَيْضَاء","option_b":"الرِّبَاط","option_c":"فَاس","option_d":"مَرَّاكُش","explanation":"عاصمة المغرب = الرباط (Rabat)","points":1,"time_limit_seconds":60},{"id":1757,"question_text":"ما اسم اللغة الوطنية الثانية في المغرب ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"MOYENNE","difficulty_order":2,"correct_answer":"الأَمَازِيغِيَّة","option_a":"الفَرَنْسِيَّة","option_b":"الإِنْجْلِيزِيَّة","option_c":"الأَمَازِيغِيَّة","option_d":"الإِسْبَانِيَّة","explanation":"اللغتان الرسميتان في المغرب: العربية والأمازيغية","points":1,"time_limit_seconds":90},{"id":1758,"question_text":"من هو شاعر \"ألف ليلة وليلة\" ؟","question_text_ar":"","question_type":"MULTIPLE_CHOICE","difficulty_level":"DIFFICILE","difficulty_order":3,"correct_answer":"مجهول","option_a":"أبو القاسم الشابي","option_b":"أحمد شوقي","option_c":"مجهول","option_d":"المتنبي","explanation":"ألف ليلة وليلة - مؤلف مجهول (auteur anonyme)","points":2,"time_limit_seconds":120}]}]}];
+
+        let currentFilter = 'all';
+
+        // Filtrer par matière
+        function filterSubject(subject) {
+            currentFilter = subject;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.test-card').forEach(card => {
+                if (subject === 'all' || card.dataset.subject === subject) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Basculer l'affichage des questions
+        function toggleQuestions(objectiveId) {
+            const card = document.getElementById(`objective-${objectiveId}`);
+            card.classList.toggle('collapsed');
+        }
+
+        // Afficher les tests
+        function displayTests() {
+            const container = document.getElementById('testsContainer');
+
+            container.innerHTML = CE6_DATA.map(test => {
+                const icon = test.subject === 'Mathématiques' ? '🔢' : 
+                            test.subject === 'Français' ? '📚' : '📖';
+                const iconClass = test.subject === 'Mathématiques' ? 'math' : 
+                                 test.subject === 'Français' ? 'french' : 'arabic';
+
+                const faciles = test.objectives.reduce((sum, obj) => 
+                    sum + obj.questions.filter(q => q.difficulty_level === 'FACILE').length, 0);
+                const moyennes = test.objectives.reduce((sum, obj) => 
+                    sum + obj.questions.filter(q => q.difficulty_level === 'MOYENNE').length, 0);
+                const difficiles = test.objectives.reduce((sum, obj) => 
+                    sum + obj.questions.filter(q => q.difficulty_level === 'DIFFICILE').length, 0);
+
+                const totalQuestions = test.objectives.reduce((sum, obj) => sum + obj.questions.length, 0);
+
+                return `
+                    <div class="test-card" data-subject="${test.subject}">
+                        <div class="test-header">
+                            <div class="test-title">
+                                <div class="test-icon ${iconClass}">${icon}</div>
+                                <div>
+                                    <h2>${test.test_name}</h2>
+                                    <p style="color: #666; margin-top: 5px;">
+                                        ID: ${test.id} | Durée: ${test.duration_minutes} minutes | Niveau: CE6
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="test-meta">
+                                <span class="badge">📋 ${test.objectives.length} Objectifs</span>
+                                <span class="badge">❓ ${totalQuestions} Questions</span>
+                            </div>
+                        </div>
+
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                            <strong>Distribution des questions :</strong>
+                            <div style="display: flex; gap: 20px; margin-top: 10px; flex-wrap: wrap;">
+                                <span class="badge success">✅ Faciles: ${faciles}</span>
+                                <span class="badge warning">⚠️ Moyennes: ${moyennes}</span>
+                                <span class="badge danger">🔥 Difficiles: ${difficiles}</span>
+                            </div>
+                        </div>
+
+                        <div class="objectives-grid">
+                            ${test.objectives.map(obj => `
+                                <div class="objective-card collapsed" id="objective-${obj.objective_id}">
+                                    <div class="objective-header">
+                                        <span class="objective-number">${obj.objective_number}</span>
+                                        <div class="objective-content">
+                                            <div class="objective-title">${obj.title}</div>
+                                            ${obj.title_ar ? `<div class="objective-title-ar">${obj.title_ar}</div>` : ''}
+                                            <div class="objective-description">${obj.description || ''}</div>
+                                            <button class="toggle-btn" onclick="toggleQuestions('${obj.objective_id}')">
+                                                👁️ Voir les ${obj.questions.length} questions
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <ul class="questions-list">
+                                        ${obj.questions.map((q, idx) => {
+                                            const options = [q.option_a, q.option_b, q.option_c, q.option_d].filter(o => o);
+                                            
+                                            return `
+                                                <li class="question-item ${q.difficulty_level.toLowerCase()}">
+                                                    <div class="question-header">
+                                                        <span style="font-weight: 600;">Question ${idx + 1} / 3</span>
+                                                        <span class="difficulty-badge ${q.difficulty_level.toLowerCase()}">
+                                                            ${q.difficulty_level}
+                                                        </span>
+                                                    </div>
+                                                    <div class="question-text">${q.question_text}</div>
+                                                    ${q.question_text_ar ? `<div class="question-text-ar">${q.question_text_ar}</div>` : ''}
+                                                    
+                                                    ${options.length > 0 ? `
+                                                        <div class="options-box">
+                                                            <strong>Options :</strong> ${options.join(' • ')}
+                                                        </div>
+                                                    ` : ''}
+                                                    
+                                                    <div class="answer-box">
+                                                        <strong>✓ Réponse correcte :</strong> ${q.correct_answer}
+                                                    </div>
+                                                    
+                                                    ${q.explanation ? `
+                                                        <div class="explanation-box">
+                                                            💡 <strong>Explication :</strong> ${q.explanation}
+                                                        </div>
+                                                    ` : ''}
+                                                    
+                                                    <div class="question-meta">
+                                                        <span>📊 ${q.points} point(s)</span>
+                                                        <span>⏱️ ${q.time_limit_seconds}s</span>
+                                                        <span>🔖 ${q.question_type}</span>
+                                                    </div>
+                                                </li>
+                                            `;
+                                        }).join('')}
+                                    </ul>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Chargement de la page statique CE6');
+            displayTests();
+            
+            // Vérifier les données
+            const totalObjectives = CE6_DATA.reduce((sum, test) => sum + test.objectives.length, 0);
+            const totalQuestions = CE6_DATA.reduce((sum, test) => 
+                sum + test.objectives.reduce((s, obj) => s + obj.questions.length, 0), 0);
+            
+            console.log(`✅ ${CE6_DATA.length} tests chargés`);
+            console.log(`✅ ${totalObjectives} objectifs chargés`);
+            console.log(`✅ ${totalQuestions} questions chargées`);
+        });
+    </script>
+</body>
+</html>
+

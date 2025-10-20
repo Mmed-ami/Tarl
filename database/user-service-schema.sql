@@ -214,15 +214,15 @@ CREATE TRIGGER update_user_preferences_updated_at BEFORE UPDATE ON user_preferen
 
 -- Insérer l'admin principal
 INSERT INTO users (email, password, role, is_active) VALUES
-('elbouhaliadmin@tarl.ma', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjdQvOQ5eq0C/5O8pXf9k8k8k8k8k8k', 'ADMIN', true)
+('elbouhalimohammedamine@tarl.ma', '123456', 'ADMIN', true)
 ON CONFLICT (email) DO NOTHING;
 
 -- Créer le profil admin
 INSERT INTO admins (user_id, first_name, last_name, department, access_level)
-SELECT id, 'Elbouhali', 'Admin', 'IT', 'SUPER' FROM users WHERE email = 'elbouhaliadmin@tarl.ma'
+SELECT id, 'Mohammed Amine', 'elbouhali', 'IT', 'SUPER' FROM users WHERE email = 'elbouhalimohammedamine@tarl.ma'
 ON CONFLICT DO NOTHING;
 
 -- Créer les préférences pour l'admin
 INSERT INTO user_preferences (user_id)
-SELECT id FROM users WHERE email = 'elbouhaliadmin@tarl.ma'
+SELECT id FROM users WHERE email = 'elbouhalimohammedamine@tarl.ma'
 ON CONFLICT DO NOTHING;

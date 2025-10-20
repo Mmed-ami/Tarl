@@ -1,0 +1,28 @@
+{
+  "final_recommendation": 3,
+  "n_students": 5000,
+  "n_features": 26,
+  "k_tested": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "best_k_by_method": {
+    "elbow": 10,
+    "silhouette": 2,
+    "davies_bouldin": 2,
+    "calinski_harabasz": 2
+  },
+  "k3_metrics": {
+    "silhouette": 0.44381348284827127,
+    "davies_bouldin": 1.0099827355673132,
+    "calinski_harabasz": 6315.2724599589965,
+    "inertia": 35434.599817369555
+  }
+}

@@ -26,7 +26,7 @@ BEGIN
     ) VALUES (
         'maths', 'CE3', 'CE3 - المستوى الثالث',
         'Test de positionnement mathématiques CE3 selon méthodologie TARL',
-        40, 20, 70.00, 5, true
+        30, 20, 70.00, 5, true
     ) RETURNING id INTO test_ce3_maths_id;
 
     -- === OBJECTIF 1 : Grands nombres ===
@@ -146,7 +146,7 @@ BEGIN
     ) VALUES (
         'maths', 'CE4', 'CE4 - المستوى الرابع',
         'Test de positionnement mathématiques CE4 selon méthodologie TARL',
-        45, 20, 70.00, 5, true
+        30, 20, 70.00, 5, true
     ) RETURNING id INTO test_ce4_maths_id;
 
     -- === OBJECTIF 1 : Nombres et fractions ===

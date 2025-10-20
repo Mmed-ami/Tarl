@@ -1,7 +1,7 @@
 services:
   # Base de données PostgreSQL
   postgres:
-    image: postgres:15
+    image: public.ecr.aws/docker/library/postgres:15
     container_name: tarl_postgres
     environment:
       POSTGRES_DB: tarl_users
@@ -22,7 +22,7 @@ services:
 
   # Cache Redis
   redis:
-    image: redis:7-alpine
+    image: public.ecr.aws/docker/library/redis:7-alpine
     container_name: tarl_redis
     ports:
       - "6379:6379"
@@ -108,6 +108,29 @@ services:
         condition: service_healthy
     restart: on-failure
 
+  # Service Python AI (clustering K-Means et DBSCAN)
+  python-ai-service:
+    build:
+      context: ./backend/python-ai-service
+      dockerfile: Dockerfile
+    container_name: tarl_python_ai
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_ENV=production
+      - LOG_LEVEL=INFO
+      - DEFAULT_N_CLUSTERS=3
+    volumes:
+      - ./backend/python-ai-service/models:/app/models
+    networks:
+      - tarl_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
   # Service AI (ai-service)
   ai-service:
     build:
@@ -125,11 +148,13 @@ services:
       - SERVER_PORT=8083
       - REDIS_HOST=redis
       - REDIS_PORT=6379
+      - PYTHON_AI_SERVICE_URL=http://python-ai-service:8000
     networks:
       - tarl_network
     depends_on:
       - postgres
       - redis
+      - python-ai-service
 
   # Service de contenu (content-service)
   content-service:

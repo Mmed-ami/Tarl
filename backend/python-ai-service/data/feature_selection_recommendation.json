@@ -1,0 +1,15 @@
+{
+  "analysis_date": "2025-10-20T13:06:57.004389",
+  "n_features_analyzed": 26,
+  "optimal_n_features": 5,
+  "optimal_silhouette": 0.6023920266845096,
+  "optimal_davies_bouldin": 0.5354771628555882,
+  "top_features": [
+    "score_calcul",
+    "error_rate_obj8",
+    "score_geometrie",
+    "error_rate_obj2",
+    "score_numeration"
+  ],
+  "recommendation": "Utiliser les 5 meilleures features"
+}

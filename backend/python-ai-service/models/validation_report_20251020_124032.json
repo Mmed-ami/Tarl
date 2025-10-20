@@ -1,0 +1,44 @@
+{
+  "validation_info": {
+    "timestamp": "2025-10-20T12:40:32.903659",
+    "n_students": 5000,
+    "methods_compared": [
+      "K-Means (k=3)",
+      "DBSCAN"
+    ]
+  },
+  "dbscan_params": {
+    "eps": 2.5,
+    "min_samples": 10,
+    "algorithm": "auto"
+  },
+  "dbscan_metrics": {
+    "silhouette_score": 0.4619734636262501,
+    "davies_bouldin_score": 0.741758142243716,
+    "n_clusters": 4,
+    "n_noise_points": 42
+  },
+  "comparison_metrics": {
+    "ari": 0.8337691754684056,
+    "nmi": 0.8145805006902189,
+    "ami": 0.8144732063861582,
+    "interpretation": "⭐ Forte cohérence",
+    "n_compared_samples": 4958
+  },
+  "final_recommendation": {
+    "recommendation": "✅ VALIDATION RÉUSSIE - K-Means (k=3) RECOMMANDÉ",
+    "justification": [
+      "Forte cohérence entre K-Means et DBSCAN",
+      "Les deux méthodes identifient des structures similaires",
+      "K-Means est validé pour TARL (3 parcours)",
+      "Métriques de qualité acceptables"
+    ],
+    "actions": [
+      "Déployer le modèle K-Means en production",
+      "Documenter les 3 parcours pédagogiques",
+      "Former les enseignants à l'utilisation",
+      "Planifier une réévaluation dans 3-6 mois"
+    ],
+    "ari": 0.8337691754684056
+  }
+}

@@ -12,6 +12,10 @@ import lombok.NoArgsConstructor;
 public class UpdateTestDTO {
     private String level;
     private String subject;
+    private String testName;
+    private String description;
     private Boolean isActive;
+    private Integer durationMinutes;
+    private Double passingScore;
 }
 

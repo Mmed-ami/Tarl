@@ -13,10 +13,10 @@ import java.util.Map;
 /**
  * Controller pour la gestion des résultats et statistiques
  * Conforme à la nouvelle logique : analyse détaillée et regroupement
+ * Note: CORS est géré par le Gateway
  */
 @RestController
 @RequestMapping("/api/results")
-@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173"})
 public class ResultsController {
 
     @Autowired
@@ -24,6 +24,21 @@ public class ResultsController {
 
     @Autowired
     private TestAnalysisService testAnalysisService;
+
+    /**
+     * Health check pour vérifier que le service est actif
+     * GET /api/results
+     */
+    @GetMapping
+    public ResponseEntity<Map<String, Object>> healthCheck() {
+        Map<String, Object> response = Map.of(
+            "status", "OK",
+            "message", "Results service is running",
+            "service", "assessment-service",
+            "endpoint", "/api/results"
+        );
+        return ResponseEntity.ok(response);
+    }
 
     /**
      * Récupère les résultats d'un élève
